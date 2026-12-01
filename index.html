@@ -13,6 +13,79 @@
 
 
     <style>
+
+		/* --- MENU VERTICAL (DRAWER) --- */
+		.header-right {
+		    display: flex;
+		    align-items: center;
+		    gap: 20px;
+		}
+		
+		.lang-switch {
+		    font-size: 1.2rem;
+		    display: inline-flex;
+		    align-items: center;
+		    gap: 8px;
+		}
+		
+		.lang-switch a {
+		    text-decoration: none;
+		    line-height: 1;
+		}
+		
+		.menu-toggle {
+		    background: none;
+		    border: 1px solid rgba(198, 168, 124, 0.5);
+		    color: var(--cor-destaque);
+		    font-size: 1.4rem;
+		    padding: 4px 10px;
+		    cursor: pointer;
+		    line-height: 1;
+		    transition: 0.3s;
+		}
+		
+		.menu-toggle:hover {
+		    background-color: var(--cor-destaque);
+		    color: var(--cor-fundo);
+		}
+		
+		.vertical-nav {
+		    position: fixed;
+		    top: 0;
+		    right: -280px;
+		    width: 260px;
+		    height: 100vh;
+		    background-color: rgba(14, 14, 14, 0.98);
+		    border-left: 1px solid #2a2a2a;
+		    display: flex;
+		    flex-direction: column;
+		    padding: 90px 30px 30px;
+		    gap: 20px;
+		    box-sizing: border-box;
+		    transition: right 0.3s ease;
+		    z-index: 99;
+		}
+		
+		.vertical-nav.open {
+		    right: 0;
+		}
+		
+		.vertical-nav a {
+		    color: #fff;
+		    font-size: 1rem;
+		    text-decoration: none;
+		    letter-spacing: 1px;
+		    padding-bottom: 12px;
+		    border-bottom: 1px solid #222;
+		    transition: 0.3s;
+		}
+		
+		.vertical-nav a:hover,
+		.vertical-nav a.active {
+		    color: var(--cor-destaque);
+		    font-weight: 600;
+		}
+
         /* --- CONFIGURAÇÕES GERAIS --- */
         :root {
             --cor-fundo: #121212;
