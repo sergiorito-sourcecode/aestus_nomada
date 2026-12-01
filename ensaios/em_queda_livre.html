@@ -11,6 +11,7 @@
         /* --- CONFIGURAÇÕES GERAIS (PALETA) --- */
         :root {
             --cor-fundo: #FCF9F9;
+            --cor-fundo-secundario: #F3EAEB;
             --cor-texto: #4A3F41;
             --cor-texto-claro: #736567;
             --cor-destaque: #A36D75;
@@ -26,59 +27,242 @@
             background-color: var(--cor-fundo);
             margin: 0;
             padding: 0;
-            padding-top: 100px;
+            padding-top: 90px;
         }
 
-        /* --- HEADER --- */
-        header {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            padding: 20px 40px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            background: rgba(252, 249, 249, 0.95);
-            border-bottom: 1px solid rgba(163, 109, 117, 0.15);
-            z-index: 100;
-            box-sizing: border-box;
-            backdrop-filter: blur(5px);
+                body.menu-open {
+            overflow: hidden;
         }
 
-        .logo {
-            font-size: 1.3rem;
-            font-weight: bold;
-            color: var(--cor-destaque);
-            letter-spacing: 2px;
-            text-transform: uppercase;
+        a {
             text-decoration: none;
-            font-family: var(--fonte-texto);
-        }
-
-        nav a {
-            text-decoration: none;
-            color: var(--cor-texto);
+            color: inherit;
             transition: 0.3s;
         }
 
-        nav a:hover {
+        /* --- BOTÕES --- */
+        .btn {
+            display: inline-block;
+            padding: 15px 30px;
+            border: 1px solid var(--cor-destaque);
             color: var(--cor-destaque);
+            text-decoration: none;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            letter-spacing: 2px;
+            transition: 0.3s;
+            text-align: center;
         }
 
         .btn-solid {
             background-color: var(--cor-destaque);
             color: #fff;
-            padding: 10px 20px;
-            border-radius: 2px;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            font-size: 0.8rem;
         }
-        
+
         .btn-solid:hover {
             background-color: var(--cor-destaque-hover);
             color: #fff;
+        }
+
+        /* --- HEADER COMPACTO --- */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 70px;
+            padding: 0 32px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(252, 249, 249, 0.96);
+            border-bottom: 1px solid rgba(163, 109, 117, 0.15);
+            z-index: 100;
+            box-sizing: border-box;
+            backdrop-filter: blur(6px);
+        }
+
+        .logo {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: var(--cor-destaque);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            white-space: nowrap;
+        }
+
+        .menu-toggle {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: transparent;
+            border: 1px solid rgba(163, 109, 117, 0.35);
+            border-radius: 3px;
+            padding: 8px 14px;
+            color: var(--cor-texto);
+            font-family: var(--fonte-texto);
+            font-size: 0.82rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            cursor: pointer;
+            transition: all 0.25s ease;
+        }
+
+        .menu-toggle:hover {
+            border-color: var(--cor-destaque);
+            color: var(--cor-destaque);
+        }
+
+        .hamburger {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            width: 18px;
+        }
+
+        .hamburger span {
+            display: block;
+            height: 1.5px;
+            width: 100%;
+            background-color: currentColor;
+            transition: 0.25s;
+        }
+
+        /* --- MENU VERTICAL (GAVETA LATERAL) --- */
+        .menu-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(74, 63, 65, 0.35);
+            backdrop-filter: blur(2px);
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s ease, visibility 0.3s ease;
+            z-index: 190;
+        }
+
+        .menu-backdrop.open {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .side-nav {
+            position: fixed;
+            top: 0;
+            right: 0;
+            width: 300px;
+            max-width: 85vw;
+            height: 100vh;
+            background-color: var(--cor-fundo);
+            border-left: 1px solid rgba(163, 109, 117, 0.18);
+            box-shadow: -10px 0 30px rgba(74, 63, 65, 0.12);
+            transform: translateX(100%);
+            transition: transform 0.3s ease;
+            z-index: 200;
+            display: flex;
+            flex-direction: column;
+            padding: 24px 28px 32px;
+            box-sizing: border-box;
+            overflow-y: auto;
+        }
+
+        .side-nav.open {
+            transform: translateX(0);
+        }
+
+        .side-nav-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 18px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid rgba(163, 109, 117, 0.15);
+        }
+
+        .side-nav-title {
+            font-family: var(--fonte-titulos);
+            font-size: 0.95rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--cor-destaque);
+        }
+
+        .menu-close {
+            background: transparent;
+            border: none;
+            font-size: 1.7rem;
+            line-height: 1;
+            color: var(--cor-texto-claro);
+            cursor: pointer;
+            padding: 4px 8px;
+            transition: color 0.2s;
+        }
+
+        .menu-close:hover {
+            color: var(--cor-destaque);
+        }
+
+        .side-nav-links {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .side-nav-link {
+            display: flex;
+            flex-direction: column;
+            padding: 12px 14px;
+            border-radius: 4px;
+            color: var(--cor-texto);
+            transition: background-color 0.2s, color 0.2s;
+        }
+
+        .side-nav-link:hover {
+            background-color: var(--cor-fundo-secundario);
+            color: var(--cor-destaque);
+        }
+
+        .side-nav-link.active {
+            background-color: var(--cor-fundo-secundario);
+            color: var(--cor-destaque);
+            border-left: 3px solid var(--cor-destaque);
+            padding-left: 11px;
+        }
+
+        .side-nav-link .link-label {
+            font-family: var(--fonte-titulos);
+            font-size: 1.15rem;
+            line-height: 1.3;
+        }
+
+        .side-nav-link .link-sub {
+            font-family: var(--fonte-texto);
+            font-size: 0.78rem;
+            color: var(--cor-texto-claro);
+            margin-top: 2px;
+        }
+
+        .side-nav-divider {
+            height: 1px;
+            background-color: rgba(163, 109, 117, 0.15);
+            margin: 18px 0;
+        }
+
+        .side-nav-secondary {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            margin-top: auto;
+            padding-top: 20px;
+        }
+
+        .side-nav-back {
+            font-size: 0.9rem;
+            color: var(--cor-texto-claro);
+            padding: 8px 14px;
+        }
+
+        .side-nav-back:hover {
+            color: var(--cor-destaque);
         }
 
         /* --- ESTRUTURA DO ENSAIO --- */
@@ -136,15 +320,27 @@
             color: var(--cor-destaque-hover);
         }
 
-        /* --- RESPONSIVIDADE --- */
-        @media (max-width: 600px) {
+                /* --- RESPONSIVIDADE --- */
+        @media (max-width: 900px) {
             header {
-                padding: 15px 20px;
-                flex-direction: column;
-                gap: 15px;
+                padding: 0 18px;
+                height: 64px;
             }
+            .logo {
+                font-size: 0.95rem;
+                letter-spacing: 1.5px;
+            }
+            .menu-toggle .menu-label {
+                display: none;
+            }
+            .menu-toggle {
+                padding: 9px 10px;
+            }
+        }
+
+        @media (max-width: 600px) {
             body {
-                padding-top: 140px;
+                padding-top: 80px;
             }
             article {
                 padding: 30px 20px;
@@ -161,16 +357,52 @@
 </head>
 <body>
 
-    <!-- HEADER -->
+        <!-- HEADER -->
     <header>
         <a href="../../livros.html" class="logo">AESTUS NÓMADA EDIÇÕES</a>
-        
-        <nav style="display: flex; align-items: center; gap: 15px;">
-            <a href="../../../index.html" style="font-size: 0.9rem; font-weight: normal;">Voltar ao Catering</a>
-            <a href="../../livros.html" style="font-size: 0.9rem; font-weight: 600;">Livros & Ensaios</a>
-            <a href="../../livros/OLdE/livro_OLdE_AGdS.html#comprar" class="btn-solid" style="margin: 0;">Comprar Livro</a>
-        </nav>
+        <button class="menu-toggle" id="menuToggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="sideNav">
+            <span class="menu-label">Menu</span>
+            <span class="hamburger" aria-hidden="true">
+                <span></span>
+                <span></span>
+                <span></span>
+            </span>
+        </button>
     </header>
+
+    <!-- MENU VERTICAL (GAVETA LATERAL) -->
+    <div class="menu-backdrop" id="menuBackdrop"></div>
+    <nav class="side-nav" id="sideNav" aria-label="Navegação principal">
+        <div class="side-nav-header">
+            <span class="side-nav-title">Navegação</span>
+            <button class="menu-close" id="menuClose" aria-label="Fechar menu">&times;</button>
+        </div>
+
+        <div class="side-nav-links">
+            <a href="../../livros.html" class="side-nav-link">
+                <span class="link-label">Início</span>
+                <span class="link-sub">Aestus Nómada Edições</span>
+            </a>
+            <a href="../../terra_firme.html" class="side-nav-link">
+                <span class="link-label">Terra Firme</span>
+                <span class="link-sub">Os livros</span>
+            </a>
+            <a href="../../ao_largo.html" class="side-nav-link active">
+                <span class="link-label">Ao Largo</span>
+                <span class="link-sub">Histórias e ensaios que se afastam da costa</span>
+            </a>
+            <a href="../../mares.html" class="side-nav-link">
+                <span class="link-label">Marés</span>
+                <span class="link-sub">Textos que vêm e vão</span>
+            </a>
+        </div>
+
+        <div class="side-nav-secondary">
+            <div class="side-nav-divider" style="margin: 0;"></div>
+            <a href="../../../index.html" class="side-nav-back">← Voltar a Catering (Aestus.pt)</a>
+            <a href="../../livros/OLdE/livro_OLdE_AGdS.html#comprar" class="btn btn-solid" style="padding: 12px 20px; font-size: 0.82rem;">Comprar Livro</a>
+        </div>
+    </nav>
 
     <article>
         <h1>Em queda livre</h1>
@@ -306,6 +538,38 @@
 
         <a href="../../livros.html" class="back-link">← Voltar a Livros & Ensaios</a>
     </article>
+
+    <script>
+        (function () {
+            const toggleBtn = document.getElementById('menuToggle');
+            const closeBtn = document.getElementById('menuClose');
+            const sideNav = document.getElementById('sideNav');
+            const backdrop = document.getElementById('menuBackdrop');
+
+            function openMenu() {
+                sideNav.classList.add('open');
+                backdrop.classList.add('open');
+                document.body.classList.add('menu-open');
+                toggleBtn.setAttribute('aria-expanded', 'true');
+            }
+
+            function closeMenu() {
+                sideNav.classList.remove('open');
+                backdrop.classList.remove('open');
+                document.body.classList.remove('menu-open');
+                toggleBtn.setAttribute('aria-expanded', 'false');
+            }
+
+            toggleBtn.addEventListener('click', openMenu);
+            closeBtn.addEventListener('click', closeMenu);
+            backdrop.addEventListener('click', closeMenu);
+            document.addEventListener('keydown', function (e) {
+                if (e.key === 'Escape' && sideNav.classList.contains('open')) {
+                    closeMenu();
+                }
+            });
+        })();
+    </script>
 
 </body>
 </html>
