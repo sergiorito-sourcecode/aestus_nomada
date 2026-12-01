@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vazio | Marés — Aestus Nómada Edições</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    <style>
+        /* --- CONFIGURAÇÕES GERAIS (PALETA) --- */
+        :root {
+            --cor-fundo: #FCF9F9;
+            --cor-texto: #4A3F41;
+            --cor-texto-claro: #736567;
+            --cor-destaque: #A36D75;
+            --cor-destaque-hover: #86535B;
+            --fonte-titulos: 'Playfair Display', serif;
+            --fonte-texto: 'Inter', sans-serif;
+        }
+
+        body {
+            font-family: var(--fonte-texto);
+            line-height: 1.6;
+            color: var(--cor-texto);
+            background-color: var(--cor-fundo);
+            margin: 0;
+            padding: 0;
+            padding-top: 100px;
+        }
+
+        /* --- HEADER --- */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 20px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(252, 249, 249, 0.95);
+            border-bottom: 1px solid rgba(163, 109, 117, 0.15);
+            z-index: 100;
+            box-sizing: border-box;
+            backdrop-filter: blur(5px);
+        }
+
+        .logo {
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: var(--cor-destaque);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            text-decoration: none;
+            font-family: var(--fonte-texto);
+        }
+
+        /* --- MENU VERTICAL (DRAWER) --- */
+        .menu-toggle {
+            background: none;
+            border: 1px solid rgba(163, 109, 117, 0.45);
+            color: var(--cor-destaque);
+            font-size: 1.35rem;
+            padding: 5px 11px;
+            border-radius: 3px;
+            cursor: pointer;
+            line-height: 1;
+            transition: 0.3s;
+        }
+
+        .menu-toggle:hover {
+            background-color: var(--cor-destaque);
+            color: #fff;
+        }
+
+        .vertical-nav {
+            position: fixed;
+            top: 0;
+            right: -280px;
+            width: 260px;
+            height: 100vh;
+            background-color: rgba(252, 249, 249, 0.98);
+            border-left: 1px solid rgba(163, 109, 117, 0.2);
+            box-shadow: -4px 0 20px rgba(74, 63, 65, 0.08);
+            display: flex;
+            flex-direction: column;
+            padding: 95px 30px 30px;
+            gap: 18px;
+            box-sizing: border-box;
+            transition: right 0.3s ease;
+            z-index: 99;
+        }
+
+        .vertical-nav.open {
+            right: 0;
+        }
+
+        .vertical-nav a {
+            text-decoration: none;
+            color: var(--cor-texto);
+            font-size: 0.95rem;
+            letter-spacing: 0.5px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid rgba(163, 109, 117, 0.15);
+            transition: 0.3s;
+        }
+
+        .vertical-nav a:hover,
+        .vertical-nav a.active {
+            color: var(--cor-destaque);
+            font-weight: 600;
+        }
+
+        .vertical-nav a.btn-solid {
+            background-color: var(--cor-destaque);
+            color: #fff;
+            padding: 12px 20px;
+            border-radius: 2px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-size: 0.8rem;
+            text-align: center;
+            border-bottom: none;
+            margin-top: 8px;
+        }
+
+        .vertical-nav a.btn-solid:hover {
+            background-color: var(--cor-destaque-hover);
+            color: #fff;
+        }
+
+        /* --- ESTRUTURA DO ENSAIO --- */
+        article {
+            background: white;
+            padding: 40px 60px;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            max-width: 800px;
+            margin: 40px auto;
+        }
+
+        .seccao-tag {
+            text-align: center;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 2.5px;
+            color: var(--cor-destaque);
+            margin-bottom: 8px;
+            text-indent: 0;
+        }
+
+        h1 {
+            font-family: var(--fonte-titulos);
+            font-size: 2.5em;
+            text-align: center;
+            margin-top: 0;
+            margin-bottom: 30px;
+            font-weight: 400;
+            line-height: 1.2;
+        }
+
+        .featured-image {
+            width: 100%;
+            height: auto;
+            display: block;
+            margin: 0 auto 40px auto;
+            border-radius: 4px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        article p {
+            margin-bottom: 24px;
+            text-align: justify;
+            font-size: 1.1em;
+            text-indent: 1.5em;
+            color: var(--cor-texto-claro);
+        }
+
+        article p.seccao-tag {
+            text-align: center;
+            text-indent: 0;
+            margin-bottom: 8px;
+            font-size: 0.8rem;
+            color: var(--cor-destaque);
+        }
+
+        p:has(> span.dialogue) {
+            text-indent: 0;
+            padding-left: 1.5em;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-top: 40px;
+            font-family: var(--fonte-texto);
+            text-decoration: none;
+            color: var(--cor-destaque);
+            font-size: 0.9em;
+            transition: color 0.3s;
+        }
+
+        .back-link:hover {
+            color: var(--cor-destaque-hover);
+        }
+
+        /* --- RESPONSIVIDADE --- */
+        @media (max-width: 600px) {
+            header {
+                padding: 15px 20px;
+            }
+            .logo {
+                font-size: 1.05rem;
+            }
+            body {
+                padding-top: 85px;
+            }
+            article {
+                padding: 30px 20px;
+                margin: 20px;
+            }
+            h1 {
+                font-size: 2em;
+            }
+            article p {
+                text-indent: 1em;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HEADER -->
+    <header>
+        <a href="../../livros.html" class="logo">AESTUS NÓMADA EDIÇÕES</a>
+        <button class="menu-toggle" onclick="toggleMenu()" aria-label="Abrir menu">☰</button>
+    </header>
+
+    <!-- MENU VERTICAL -->
+    <nav id="verticalNav" class="vertical-nav">
+        <a href="../../livros.html" class="active">Livros &amp; Ensaios</a>
+        <a href="../../autor.html">Quem Sou</a>
+        <a href="../../../index.html">Voltar ao Catering</a>
+        <a href="../../livros/OLdE/livro_OLdE_AGdS.html#comprar" class="btn-solid">Comprar Livro</a>
+    </nav>
+
+    <article>
+        <p class="seccao-tag">Marés</p>
+        <h1>Vazio</h1>
+
+        <img src="imagens/vazio.jpg" alt="Vazio cheio de tudo, denso e leve ao mesmo tempo" class="featured-image">
+
+        <p>Vazio.</p>
+
+        <p>O vazio tira-me o sono.</p>
+
+        <p>Como se me faltasse algo que só acordado encontrasse.</p>
+
+        <p>Mas não o procuro. Não ativamente, pelo menos. Fico neste estado inanimado em lamento profundo de não conseguir o que quero porque, em momentos passados, já o busquei, o segurei nas mãos e o deixei escapar por entre os dedos.</p>
+
+        <p>Algo que me foge ao controlo, digo eu, como forma de não assumir a minha própria responsabilidade.</p>
+
+        <p>Não sou eu, é o mundo!</p>
+
+        <p>Uma vítima?</p>
+
+        <p>Nada disso. Eu cá não sou vítima!</p>
+
+        <p>Mas as coisas acontecem. Fora do meu controlo.</p>
+
+        <p>Estou cansado. Cansado de andar sozinho. Não foi sempre assim. Houve tempos... momentos... em que tinha alguém ao meu lado. Mas sabia lá eu o que isso era. Eu era diferente. Não sabia que isso era companhia. Era outra coisa. Era a vida. Eu estava sozinho. Alguém ao meu lado, mas sozinho. Perdido. Iludido numa fantasia que rapidamente abriu rachas e se desfez em pó. Depois vieram outras coisas, mas essas... já não fui eu.</p>
+
+        <p>Terei sido eu?</p>
+
+        <p>Talvez tenha sido. Talvez o pó não tenha desfeito tudo. Talvez algumas sombras tenham permanecido encobertas nos escombros da ruína.</p>
+
+        <p>Sim, certamente isso!</p>
+
+        <p>Então... fui eu. Mas não sozinho. Os escombros alheios contribuíram.</p>
+
+        <p>Continuam a contribuir.</p>
+
+        <p>Estou cansado.</p>
+
+        <p>Estou vazio, de novo.</p>
+
+        <p>Não durmo.</p>
+
+        <p>Durmo bem, quando durmo.</p>
+
+        <p>Mas ir dormir é desistir de fazer o quê? Não estou a fazer nada. Estou à espera que o destino me entregue, finalmente, o que me é devido.</p>
+
+        <p>Não é devido. É uma fantasia... outra vez. Estou novamente a iludir-me, a fugir à minha responsabilidade.</p>
+
+        <p>Mas, porque temos de lutar tanto para uma vida simples de felicidade?</p>
+
+        <p>É assim tão difícil ser feliz?</p>
+
+        <p>Estou cansado.</p>
+
+        <p>Estou vazio.</p>
+
+        <p>Vou tentar dormir.</p>
+
+        <a href="../../livros.html" class="back-link">← Voltar a Livros &amp; Ensaios</a>
+    </article>
+
+    <script>
+        function toggleMenu() {
+            document.getElementById('verticalNav').classList.toggle('open');
+        }
+
+        document.addEventListener('click', function (e) {
+            const nav = document.getElementById('verticalNav');
+            const btn = document.querySelector('.menu-toggle');
+            if (nav.classList.contains('open') && !nav.contains(e.target) && !btn.contains(e.target)) {
+                nav.classList.remove('open');
+            }
+        });
+    </script>
+
+</body>
+</html>
