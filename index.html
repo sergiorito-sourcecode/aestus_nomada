@@ -388,7 +388,13 @@
 	</div>
 </header>
 
-	
+<nav id="verticalNav" class="vertical-nav">
+    <a href="index.html" class="active">Início</a>
+    <a href="consumer.html">Eventos Privados</a>
+    <a href="corporate.html">Corporate / B2B</a>
+    <a href="livros.html" target="_blank" rel="noopener noreferrer">Literatura de Ficção</a>
+</nav>
+
     <section class="hero">
         <div class="hero-content">
             
@@ -835,6 +841,19 @@
             closeModal();
         }
     }
+</script>
+
+<script>
+    function toggleMenu() {
+        document.getElementById('verticalNav').classList.toggle('open');
+    }
+    document.addEventListener('click', function (e) {
+        const nav = document.getElementById('verticalNav');
+        const btn = document.querySelector('.menu-toggle');
+        if (nav.classList.contains('open') && !nav.contains(e.target) && !btn.contains(e.target)) {
+            nav.classList.remove('open');
+        }
+    });
 </script>
 
 </body>
