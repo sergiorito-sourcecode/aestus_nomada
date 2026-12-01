@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quem Sou | Aestus Nómada</title>
+    <style>
+        :root {
+            --cor-fundo: #0e0e0e;
+            --cor-texto: #e6e6e6;
+            --cor-destaque: #c6a87c;
+        }
+
+        body {
+            margin: 0;
+            background-color: var(--cor-fundo);
+            color: var(--cor-texto);
+            font-family: Georgia, "Times New Roman", serif;
+            line-height: 1.8;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 8%;
+            border-bottom: 1px solid #222;
+        }
+
+        .logo {
+            color: var(--cor-destaque);
+            text-decoration: none;
+            font-size: 1.1rem;
+            letter-spacing: 3px;
+            font-family: sans-serif;
+            font-weight: 600;
+        }
+
+        .voltar {
+            color: #ccc;
+            text-decoration: none;
+            font-family: sans-serif;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+            transition: color 0.25s;
+        }
+
+        .voltar:hover {
+            color: var(--cor-destaque);
+        }
+
+        .autor-container {
+            max-width: 720px;
+            margin: 60px auto 90px;
+            padding: 0 24px;
+            text-align: center;
+        }
+
+        .autor-foto {
+            width: 220px;
+            height: 220px;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 3px solid var(--cor-destaque);
+            margin-bottom: 28px;
+            box-shadow: 0 12px 35px rgba(0, 0, 0, 0.55);
+        }
+
+        .autor-subtitulo {
+            font-family: sans-serif;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            color: var(--cor-destaque);
+            margin: 0 0 10px;
+        }
+
+        h1 {
+            font-size: 2.2rem;
+            font-weight: normal;
+            margin: 0 0 36px;
+            color: #ffffff;
+        }
+
+        .autor-bio {
+            text-align: left;
+            font-size: 1.1rem;
+            color: #d8d8d8;
+        }
+
+        .autor-bio p {
+            margin-bottom: 22px;
+        }
+
+        .autor-cta {
+            margin-top: 45px;
+            padding-top: 30px;
+            border-top: 1px solid #262626;
+            text-align: center;
+        }
+
+        .btn-livros {
+            display: inline-block;
+            padding: 12px 28px;
+            border: 1px solid var(--cor-destaque);
+            color: var(--cor-destaque);
+            text-decoration: none;
+            font-family: sans-serif;
+            font-size: 0.9rem;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            transition: 0.3s;
+        }
+
+        .btn-livros:hover {
+            background-color: var(--cor-destaque);
+            color: var(--cor-fundo);
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <a href="livros.html" class="logo">AESTUS NÓMADA</a>
+        <a href="livros.html" class="voltar">← Voltar aos Livros</a>
+    </header>
+
+    <main class="autor-container">
+        <img src="CAMINHO-DA-TUA-FOTO.jpg" alt="Fotografia do autor" class="autor-foto">
+
+        <p class="autor-subtitulo">Por detrás das palavras</p>
+        <h1>O Teu Nome</h1>
+
+        <div class="autor-bio">
+            <p>
+                <!-- Cola aqui o primeiro parágrafo da tua apresentação -->
+                Escrevo porque há histórias que não cabem no silêncio. Entre o sal do mar, as viagens sem mapa e as personagens que insistem em ficar, fui descobrindo na escrita a melhor forma de dar corpo ao que observo.
+            </p>
+            <p>
+                <!-- Cola aqui os restantes parágrafos da tua apresentação -->
+                O restante texto da tua biografia entra aqui, mantendo uma largura confortável de leitura tanto no computador como no telemóvel.
+            </p>
+        </div>
+
+        <div class="autor-cta">
+            <a href="livros.html" class="btn-livros">Explorar os livros</a>
+        </div>
+    </main>
+
+</body>
+</html>
