@@ -12,6 +12,79 @@
     <title>AESTUS NÓMADA | Pizza & Coffee Catering</title>
 
     <style>
+
+		/* --- MENU VERTICAL (DRAWER) --- */
+		.header-right {
+		    display: flex;
+		    align-items: center;
+		    gap: 20px;
+		}
+		
+		.lang-switch {
+		    font-size: 1.2rem;
+		    display: inline-flex;
+		    align-items: center;
+		    gap: 8px;
+		}
+		
+		.lang-switch a {
+		    text-decoration: none;
+		    line-height: 1;
+		}
+		
+		.menu-toggle {
+		    background: none;
+		    border: 1px solid rgba(198, 168, 124, 0.5);
+		    color: var(--cor-destaque);
+		    font-size: 1.4rem;
+		    padding: 4px 10px;
+		    cursor: pointer;
+		    line-height: 1;
+		    transition: 0.3s;
+		}
+		
+		.menu-toggle:hover {
+		    background-color: var(--cor-destaque);
+		    color: var(--cor-fundo);
+		}
+		
+		.vertical-nav {
+		    position: fixed;
+		    top: 0;
+		    right: -280px;
+		    width: 260px;
+		    height: 100vh;
+		    background-color: rgba(14, 14, 14, 0.98);
+		    border-left: 1px solid #2a2a2a;
+		    display: flex;
+		    flex-direction: column;
+		    padding: 90px 30px 30px;
+		    gap: 20px;
+		    box-sizing: border-box;
+		    transition: right 0.3s ease;
+		    z-index: 99;
+		}
+		
+		.vertical-nav.open {
+		    right: 0;
+		}
+		
+		.vertical-nav a {
+		    color: #fff;
+		    font-size: 1rem;
+		    text-decoration: none;
+		    letter-spacing: 1px;
+		    padding-bottom: 12px;
+		    border-bottom: 1px solid #222;
+		    transition: 0.3s;
+		}
+		
+		.vertical-nav a:hover,
+		.vertical-nav a.active {
+		    color: var(--cor-destaque);
+		    font-weight: 600;
+		}
+		
         /* --- CONFIGURAÇÕES GERAIS --- */
         :root {
             --cor-fundo: #121212;
@@ -302,23 +375,23 @@
 </head>
 <body>
 
-    <header>
-        <a href="en-index.html" class="logo" style="text-decoration: none; color: var(--cor-destaque);">AESTUS NÓMADA</a>
-        <nav style="display: flex; align-items: center; gap: 5px;">
-			<div style="font-size: 1.2rem; display: inline-flex; align-items: center; margin-right: 15px; vertical-align: middle;">
-			    <a href="corporate.html" style="opacity: 0.4; filter: grayscale(100%); margin-right: 8px; text-decoration: none; line-height: 1;" title="Português">🇵🇹</a>
-			    <a href="en-corporate.html" style="opacity: 1; text-decoration: none; line-height: 1;" title="English">🇬🇧</a>
-			</div>            
+<header>
+    <a href="en-index.html" class="logo">AESTUS NÓMADA</a>
+    <div class="header-right">
+        <div class="lang-switch">
+            <a href="index.html" style="opacity: 0.4; filter: grayscale(100%);" title="Português">🇵🇹</a>
+            <a href="en-index.html" style="opacity: 1;" title="English">🇬🇧</a>
+        </div>
+        <button class="menu-toggle" onclick="toggleMenu()" aria-label="Open menu">☰</button>
+    </div>
+</header>
 
-            <a href="en-index.html" style="color: #fff; font-size: 0.9rem; text-decoration: none; font-weight: normal; transition: 0.3s;" onmouseover="this.style.color='var(--cor-destaque)'" onmouseout="this.style.color='#fff'">Home</a>
-            <a class="btn" style="border:none; padding: 0; margin:0; color: grey; font-size: 0.8rem;"> | </a>
-            <a href="en-consumer.html" style="color: #fff; font-size: 0.9rem; text-decoration: none; font-weight: normal; transition: 0.3s;" onmouseover="this.style.color='var(--cor-destaque)'" onmouseout="this.style.color='#fff'">Private Events</a>
-            <a class="btn" style="border:none; padding: 0; margin:0; color: grey; font-size: 0.8rem;"> | </a>
-            <a href="en-corporate.html" style="color: var(--cor-destaque); font-size: 0.9rem; text-decoration: none; font-weight: bold; transition: 0.3s;" onmouseover="this.style.color='var(--cor-destaque)'" onmouseout="this.style.color='var(--cor-destaque)'">Corporate / B2B</a>
-            <a class="btn" style="border:none; padding: 0; margin:0; color: grey; font-size: 0.8rem;"> | </a>
-            <a href="livros.html" target="_blank" rel="noopener noreferrer" style="color: #fff; font-size: 0.9rem; text-decoration: none; font-weight: normal; transition: 0.3s;" onmouseover="this.style.color='var(--cor-destaque)'" onmouseout="this.style.color='#fff'">Fiction Literature (PT)</a>
-        </nav>
-    </header>
+<nav id="verticalNav" class="vertical-nav">
+    <a href="en-index.html" class="active">Home</a>
+    <a href="en-consumer.html">Private Events</a>
+    <a href="en-corporate.html">Corporate / B2B</a>
+    <a href="livros.html" target="_blank" rel="noopener noreferrer">Fiction Literature (PT)</a>
+</nav>
 
 
 <section class="hero-section" style="background-image: linear-gradient(rgba(18, 18, 18, 0.8), rgba(18, 18, 18, 0.9)), url('images/corporate-hero.jpg'); background-size: cover; background-position: center; min-height: 70vh; display: flex; align-items: center; justify-content: center; text-align: center; padding: 20px;">
@@ -525,5 +598,19 @@
         }
     }
 </script>
+
+<script>
+    function toggleMenu() {
+        document.getElementById('verticalNav').classList.toggle('open');
+    }
+    document.addEventListener('click', function (e) {
+        const nav = document.getElementById('verticalNav');
+        const btn = document.querySelector('.menu-toggle');
+        if (nav.classList.contains('open') && !nav.contains(e.target) && !btn.contains(e.target)) {
+            nav.classList.remove('open');
+        }
+    });
+</script>
+	
 </body>
 </html>
