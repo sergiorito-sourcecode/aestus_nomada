@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AESTUS NÓMADA EDIÇÕES | Coleções &amp; Ensaios</title>
+    <meta name="description" content="Literatura de ficção e ensaios por Sérgio Rito. Aestus Nómada Edições.">
+    <link rel="icon" type="image/png" href="../../images/selo-aestus 5cm220px.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+
+    <style>
+        /* --- CONFIGURAÇÕES GERAIS (PALETA ROSA VELHO PASTEL) --- */
+        :root {
+            --cor-fundo: #FCF9F9;
+            --cor-fundo-secundario: #F3EAEB;
+            --cor-texto: #4A3F41;
+            --cor-texto-claro: #736567;
+            --cor-destaque: #A36D75;
+            --cor-destaque-hover: #86535B;
+            --fonte-titulos: 'Playfair Display', serif;
+            --fonte-texto: 'Inter', sans-serif;
+        }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: var(--cor-fundo);
+            color: var(--cor-texto);
+            font-family: var(--fonte-texto);
+            line-height: 1.8;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: var(--fonte-titulos);
+            font-weight: 400;
+            letter-spacing: 1px;
+            margin: 0;
+        }
+
+        p { color: var(--cor-texto-claro); }
+
+        a { text-decoration: none; color: inherit; transition: 0.3s; }
+        a:hover { color: var(--cor-destaque); }
+
+        .content-wrapper {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* --- BOTÕES --- */
+        .btn {
+            display: inline-block;
+            padding: 15px 30px;
+            border: 1px solid var(--cor-destaque);
+            color: var(--cor-destaque);
+            text-decoration: none;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            letter-spacing: 2px;
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            background-color: var(--cor-destaque);
+            color: #fff;
+        }
+
+        .btn-solid {
+            background-color: var(--cor-destaque);
+            color: #fff;
+        }
+        .btn-solid:hover {
+            background-color: var(--cor-destaque-hover);
+            color: #fff;
+        }
+
+        .btn-outline {
+            display: inline-block;
+            padding: 12px 25px;
+            border: 1px solid var(--cor-destaque);
+            color: var(--cor-destaque);
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            letter-spacing: 2px;
+            transition: 0.3s;
+        }
+
+        .btn-outline:hover {
+            background-color: var(--cor-destaque);
+            color: #fff;
+        }
+
+        /* --- HEADER --- */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 20px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(252, 249, 249, 0.95);
+            border-bottom: 1px solid rgba(163, 109, 117, 0.15);
+            z-index: 100;
+            box-sizing: border-box;
+            backdrop-filter: blur(5px);
+        }
+
+        .logo {
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: var(--cor-destaque);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .nav-link {
+            color: var(--cor-texto);
+            font-size: 0.9rem;
+            font-weight: 400;
+        }
+
+        .nav-link.active {
+            color: var(--cor-destaque);
+            font-weight: 600;
+        }
+
+        .nav-divider {
+            width: 1px;
+            height: 16px;
+            background-color: rgba(163, 109, 117, 0.25);
+        }
+
+        /* --- PAGE HERO (SUBPÁGINAS) --- */
+        .page-hero {
+            padding: 130px 20px 55px;
+            background-color: var(--cor-fundo);
+            border-bottom: 1px solid rgba(163, 109, 117, 0.12);
+            text-align: center;
+        }
+
+        .page-hero h1 {
+            font-size: 2.8rem;
+            color: var(--cor-texto);
+            margin-bottom: 12px;
+        }
+
+        .page-hero .subtitle {
+            font-family: var(--fonte-titulos);
+            font-style: italic;
+            font-size: 1.2rem;
+            color: var(--cor-destaque);
+            margin: 0;
+        }
+
+        /* --- CARROSSEL DE COLEÇÃO --- */
+        .carousel-section {
+            padding: 110px 20px 60px;
+            background-color: var(--cor-fundo-secundario);
+            border-bottom: 1px solid rgba(163, 109, 117, 0.1);
+        }
+
+        .carousel-section.compact-top {
+            padding-top: 60px;
+        }
+
+        .carousel-header {
+            max-width: 1000px;
+            margin: 0 auto 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+        }
+
+        .carousel-collection-name {
+            font-family: var(--fonte-titulos);
+            color: var(--cor-destaque);
+            font-size: 1.1rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .carousel-container {
+            display: flex;
+            gap: 20px;
+            overflow-x: auto;
+            max-width: 1000px;
+            margin: 0 auto;
+            padding-bottom: 10px;
+            scrollbar-width: thin;
+        }
+
+        .carousel-container::-webkit-scrollbar { height: 4px; }
+        .carousel-container::-webkit-scrollbar-thumb { background: var(--cor-destaque); border-radius: 2px; }
+
+        .carousel-item {
+            min-width: 130px;
+            text-align: center;
+            opacity: 0.6;
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+
+        .carousel-item.active {
+            opacity: 1;
+            transform: translateY(-4px);
+        }
+
+        .carousel-item:hover { opacity: 1; }
+
+        .carousel-cover {
+            width: 130px;
+            height: 195px;
+            object-fit: cover;
+            box-shadow: 0 8px 20px rgba(74, 63, 65, 0.12);
+            margin-bottom: 12px;
+            border-radius: 3px;
+        }
+
+        /* --- DESTAQUE / LANÇAMENTO RECENTE --- */
+        .featured-release {
+            padding: 80px 20px;
+            background-color: var(--cor-fundo);
+            border-bottom: 1px solid rgba(163, 109, 117, 0.1);
+        }
+
+        .featured-container {
+            max-width: 900px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            gap: 50px;
+        }
+
+        .featured-image-wrapper {
+            flex: 1;
+            text-align: center;
+        }
+
+        .featured-image-wrapper img {
+            width: 100%;
+            max-width: 320px;
+            height: auto;
+            box-shadow: 0 15px 35px rgba(74, 63, 65, 0.15);
+            transition: transform 0.3s ease;
+        }
+
+        .featured-image-wrapper img:hover {
+            transform: scale(1.02);
+        }
+
+        .featured-info {
+            flex: 1.2;
+        }
+
+        .featured-info h2 {
+            font-size: 2.8rem;
+            line-height: 1.1;
+            margin-bottom: 15px;
+            color: var(--cor-texto);
+        }
+
+        .featured-info p {
+            font-size: 1.05rem;
+            margin-bottom: 25px;
+        }
+
+        .book-tag {
+            color: var(--cor-destaque);
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            margin-bottom: 15px;
+            font-weight: 600;
+            display: block;
+        }
+
+        /* --- SECÇÃO TERRITÓRIOS (3 SECÇÕES NA MONTRA PRINCIPAL) --- */
+        .territories-section {
+            padding: 80px 20px;
+            background-color: var(--cor-fundo-secundario);
+        }
+
+        .territories-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .territory-card {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            background-color: var(--cor-fundo);
+            padding: 40px 30px;
+            border-radius: 4px;
+            border-top: 3px solid var(--cor-destaque);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.03);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            text-decoration: none;
+        }
+
+        .territory-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 12px 28px rgba(74, 63, 65, 0.08);
+        }
+
+        .territory-card h3 {
+            font-size: 1.9rem;
+            color: var(--cor-texto);
+            margin-bottom: 12px;
+        }
+
+        .territory-card p {
+            font-family: var(--fonte-titulos);
+            font-style: italic;
+            font-size: 1.05rem;
+            color: var(--cor-texto-claro);
+            margin: 0 0 30px 0;
+            line-height: 1.6;
+        }
+
+        /* --- SECÇÃO ENSAIOS & CRÓNICAS --- */
+        .essays-section {
+            padding: 70px 20px 80px;
+            background-color: var(--cor-fundo-secundario);
+        }
+
+        .section-header {
+            max-width: 1000px;
+            margin: 0 auto 40px;
+            text-align: left;
+        }
+
+        .section-header h2 {
+            color: var(--cor-destaque);
+            font-size: 2rem;
+            border-bottom: 1px solid rgba(163, 109, 117, 0.2);
+            padding-bottom: 15px;
+            margin-bottom: 0;
+        }
+
+        .essays-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 40px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .essay-card {
+            display: flex;
+            flex-direction: column;
+            text-decoration: none;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            background-color: var(--cor-fundo);
+            padding: 20px;
+            border-radius: 4px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.03);
+        }
+
+        .essay-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.06);
+        }
+
+        .essay-image {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            border-radius: 2px;
+            margin-bottom: 20px;
+            border: 1px solid rgba(163, 109, 117, 0.1);
+        }
+
+        .essay-card h3 {
+            font-size: 1.5rem;
+            margin: 0 0 15px 0;
+            color: var(--cor-texto);
+        }
+
+        .essay-card p {
+            font-size: 0.95rem;
+            line-height: 1.7;
+            margin: 0 0 15px 0;
+        }
+
+        .read-more {
+            display: inline-block;
+            font-size: 0.85rem;
+            color: var(--cor-destaque);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-top: auto;
+        }
+
+        .read-more::after {
+            content: ' →';
+            transition: margin-left 0.3s ease;
+        }
+
+        .essay-card:hover .read-more::after,
+        .territory-card:hover .read-more::after {
+            margin-left: 5px;
+        }
+
+        .back-wrapper {
+            max-width: 1000px;
+            margin: 50px auto 0;
+        }
+
+        .back-link {
+            display: inline-block;
+            font-size: 0.9rem;
+            color: var(--cor-destaque);
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+
+        .back-link:hover {
+            color: var(--cor-destaque-hover);
+        }
+
+        /* --- MANIFESTO --- */
+        .manifesto {
+            padding: 80px 20px;
+            text-align: center;
+            background-color: var(--cor-fundo);
+            border-top: 1px solid rgba(163, 109, 117, 0.1);
+        }
+
+        /* --- SOBRE O AUTOR --- */
+        .author-section {
+            padding: 90px 20px;
+            background-color: var(--cor-fundo-secundario);
+            display: flex;
+            justify-content: center;
+            border-top: 1px solid rgba(163, 109, 117, 0.1);
+        }
+
+        .author-container {
+            max-width: 1000px;
+            display: flex;
+            align-items: center;
+            gap: 60px;
+        }
+
+        .author-photo-wrapper {
+            flex-shrink: 0;
+            position: relative;
+        }
+
+        .author-photo {
+            width: 280px;
+            height: 280px;
+            border-radius: 50%;
+            object-fit: cover;
+            box-shadow: 0 15px 35px rgba(74, 63, 65, 0.12);
+            border: 6px solid var(--cor-fundo);
+        }
+
+        .author-info h2 {
+            font-size: 2.3rem;
+            margin-bottom: 20px;
+            color: var(--cor-texto);
+        }
+
+        .author-info p {
+            font-size: 1.05rem;
+            margin-bottom: 18px;
+            line-height: 1.8;
+        }
+
+        /* --- RESPONSIVIDADE MOBILE --- */
+        @media (max-width: 900px) {
+            header {
+                padding: 15px 20px;
+                flex-direction: column;
+                gap: 12px;
+            }
+            nav {
+                justify-content: center;
+                gap: 12px;
+            }
+            .nav-divider { display: none; }
+            .carousel-section { padding-top: 150px; }
+            .page-hero { padding-top: 155px; }
+            .page-hero h1 { font-size: 2.2rem; }
+            .featured-container { flex-direction: column; text-align: center; gap: 30px; }
+            .featured-info h2 { font-size: 2.2rem; }
+            .territories-grid { grid-template-columns: 1fr; gap: 20px; }
+            .author-container { flex-direction: column; text-align: center; gap: 30px; }
+            .author-photo { width: 200px; height: 200px; }
+            .section-header h2 { font-size: 1.6rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HEADER -->
+    <header>
+        <a href="livros.html" class="logo">AESTUS NÓMADA EDIÇÕES</a>
+        <nav>
+            <a href="terra_firme.html" class="nav-link">Terra Firme</a>
+            <a href="ao_largo.html" class="nav-link">Ao Largo</a>
+            <a href="mares.html" class="nav-link">Marés</a>
+            <span class="nav-divider" aria-hidden="true"></span>
+            <a href="../../index.html" class="nav-link">Voltar a Catering</a>
+            <a href="livros/OLdE/livro_OLdE_AGdS.html#comprar" class="btn btn-solid" style="padding: 10px 20px; font-size: 0.8rem; margin: 0;">Comprar Livro</a>
+        </nav>
+    </header>
+
+    <!-- CARROSSEL DE COLEÇÕES -->
+    <section class="carousel-section">
+        <div class="carousel-header">
+            <span class="carousel-collection-name">Coleção: O Labirinto das Emoções</span>
+        </div>
+
+        <div class="carousel-container">
+            <!-- VOL 1: A GEOMETRIA DO SILÊNCIO (ATIVO) -->
+            <a href="livros/OLdE/livro_OLdE_AGdS.html" class="carousel-item active">
+                <img src="livros/Imagens_Livros/Imagem_Capa_Smaller.jpg" alt="A Geometria do Silêncio" class="carousel-cover">
+                <div style="font-size: 0.8rem; font-weight: 600; color: var(--cor-texto); line-height: 1.2;">Vol I: A Geometria<br>do Silêncio</div>
+            </a>
+
+            <!-- VOL 2: O ARQUIVISTA DA POEIRA (EM BREVE) -->
+            <a href="#" class="carousel-item" style="cursor: default;">
+                <div class="carousel-cover" style="background-color: #E8DDDF; display:flex; align-items:center; justify-content:center; color: var(--cor-destaque); font-size: 0.75rem; font-family: var(--fonte-titulos); text-align: center; padding: 10px; box-sizing: border-box;">Em Breve<br>(2026/2027)</div>
+                <div style="font-size: 0.8rem; font-weight: 600; color: var(--cor-texto-claro); line-height: 1.2;">Vol II: O Arquivista<br>da Poeira</div>
+            </a>
+
+            <!-- VOL 3: (EM BREVE) -->
+            <a href="#" class="carousel-item" style="cursor: default;">
+                <div class="carousel-cover" style="background-color: #E8DDDF; display:flex; align-items:center; justify-content:center; color: var(--cor-destaque); font-size: 0.75rem; font-family: var(--fonte-titulos); text-align: center; padding: 10px; box-sizing: border-box;">Em Breve<br>(2027/2028)</div>
+                <div style="font-size: 0.8rem; font-weight: 600; color: var(--cor-texto-claro); line-height: 1.2;">Vol III: Título a<br>Anunciar</div>
+            </a>
+
+            <!-- VOL 4: (EM BREVE) -->
+            <a href="#" class="carousel-item" style="cursor: default;">
+                <div class="carousel-cover" style="background-color: #E8DDDF; display:flex; align-items:center; justify-content:center; color: var(--cor-destaque); font-size: 0.75rem; font-family: var(--fonte-titulos); text-align: center; padding: 10px; box-sizing: border-box;">Em Breve<br>(2028/2029)</div>
+                <div style="font-size: 0.8rem; font-weight: 600; color: var(--cor-texto-claro); line-height: 1.2;">Vol IV: Título a<br>Anunciar</div>
+            </a>
+        </div>
+    </section>
+
+    <!-- SECÇÃO LANÇAMENTO RECENTE -->
+    <section class="featured-release">
+        <div class="featured-container">
+            <div class="featured-image-wrapper">
+                <a href="livros/OLdE/livro_OLdE_AGdS.html">
+                    <img src="livros/Imagens_Livros/Imagem_Capa_Smaller.jpg" alt="A Geometria do Silêncio">
+                </a>
+            </div>
+            <div class="featured-info">
+                <span class="book-tag">Lançamento Mais Recente</span>
+                <h2>A Geometria do Silêncio</h2>
+                <p>A vida que construiu é uma geometria perfeita: um casamento com hora certa para tudo, incluindo o silêncio; uma clínica de sucesso; dois filhos que crescem debaixo do mesmo teto sem que ela realmente os veja. Direitas, ângulos retos, nada fora do lugar.</p>
+                <p>Até que, numa manhã de março, essa geometria começa a rachar. Quanto de si própria ficou por viver, à espera de licença para existir?</p>
+                <a href="livros/OLdE/livro_OLdE_AGdS.html" class="btn-outline">Saber Mais &amp; Comprar</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECÇÕES EDITORIAIS (TERRITÓRIOS) -->
+    <section class="territories-section">
+        <div class="territories-grid">
+
+            <!-- TERRA FIRME -->
+            <a href="terra_firme.html" class="territory-card">
+                <div>
+                    <h3>Terra Firme</h3>
+                    <p>Os livros</p>
+                </div>
+                <span class="read-more">Explorar</span>
+            </a>
+
+            <!-- AO LARGO -->
+            <a href="ao_largo.html" class="territory-card">
+                <div>
+                    <h3>Ao Largo</h3>
+                    <p>Histórias e ensaios que se afastam da costa.</p>
+                </div>
+                <span class="read-more">Explorar</span>
+            </a>
+
+            <!-- MARÉS -->
+            <a href="mares.html" class="territory-card">
+                <div>
+                    <h3>Marés</h3>
+                    <p>Textos que vêm e vão</p>
+                </div>
+                <span class="read-more">Explorar</span>
+            </a>
+
+        </div>
+    </section>
+
+    <!-- SECÇÃO MANIFESTO -->
+    <section class="manifesto">
+        <div class="content-wrapper">
+            <h2 style="color: var(--cor-destaque); font-size: 2rem; margin-bottom: 20px;">Aestus Nómada Edições</h2>
+            <p style="max-width: 700px; margin: 0 auto; font-size: 1.2rem; font-style: italic; color: var(--cor-texto);">
+                "A mesma dedicação que aplicamos à fermentação do pão<br>e à extração do café,<br>aplicamos agora à palavra."
+            </p>
+            <p style="max-width: 700px; margin: 30px auto 0; font-size: 1rem;">
+                A Aestus começou à volta do fogo, a alimentar o corpo. Mas acreditamos que uma experiência completa exige alimento para a mente. Este livro marca o início da nossa coleção de ficção literária — histórias escolhidas com curadoria, desenhadas para serem devoradas devagar, acompanhadas, de preferência, por um excelente café.
+            </p>
+        </div>
+    </section>
+
+    <!-- SECÇÃO SOBRE O AUTOR -->
+    <section class="author-section">
+        <div class="author-container">
+            <div class="author-photo-wrapper">
+                <img src="livros/Imagens_Livros/Eu_Jun2023_Smaller.jpeg" alt="Retrato de Sérgio Rito" class="author-photo">
+            </div>
+
+            <div class="author-info">
+                <span class="book-tag">Sobre o Autor</span>
+                <h2>Sérgio Rito</h2>
+                <p>Sérgio Rito nasceu em Lisboa.</p>
+                <p>É um observador implacável das dinâmicas humanas e um arquivista de silêncios. Apaixonado pelos processos artesanais que exigem tempo, atrito e fricção para ganhar forma — seja no labor do firecooking ou na construção de identidades —, encontrou na literatura o seu verdadeiro território de intervenção.</p>
+                <p>Acredita que as maiores prisões não são erguidas com grades de ferro, mas cimentadas por expectativas sociais, traumas normalizados e palavras que ficam por dizer. Na sua escrita, recusa a formatação do "felizes para sempre" em prol de uma honestidade crua, utilizando as palavras como um bisturi para dissecar a complexidade das relações modernas, o peso das heranças familiares e a vertigem da liberdade.</p>
+                <p><em>A Geometria do Silêncio</em> é o seu romance de estreia e a porta de entrada para uma saga de quatro volumes que explora tudo o que perdemos quando escolhemos o silêncio, e a revolução que nasce quando finalmente o quebramos.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer style="background-color: var(--cor-fundo); color: var(--cor-texto); padding: 60px 20px; text-align: center; border-top: 1px solid rgba(163, 109, 117, 0.15);">
+        <div style="max-width: 600px; margin: 0 auto;">
+            <h3 style="color: var(--cor-destaque); font-family: var(--fonte-titulos); margin-bottom: 20px; letter-spacing: 2px; text-transform: uppercase;">Aestus Nómada</h3>
+            <p style="font-size: 0.95em; color: var(--cor-texto-claro); margin-bottom: 30px;">
+                Caldas da Rainha, Portugal<br>
+                <a href="mailto:info@aestus.pt" style="color: var(--cor-destaque);">info@aestus.pt</a>
+            </p>
+            <div style="font-size: 0.85em; color: var(--cor-texto-claro);">
+                &copy; 2026 Aestus. Todos os direitos reservados.
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>

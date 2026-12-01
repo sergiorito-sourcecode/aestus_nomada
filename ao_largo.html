@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ao Largo — Histórias e ensaios | AESTUS NÓMADA EDIÇÕES</title>
+    <meta name="description" content="Histórias e ensaios que se afastam da costa. Aestus Nómada Edições.">
+    <link rel="icon" type="image/png" href="../../images/selo-aestus 5cm220px.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+
+    <style>
+        /* --- CONFIGURAÇÕES GERAIS (PALETA ROSA VELHO PASTEL) --- */
+        :root {
+            --cor-fundo: #FCF9F9;
+            --cor-fundo-secundario: #F3EAEB;
+            --cor-texto: #4A3F41;
+            --cor-texto-claro: #736567;
+            --cor-destaque: #A36D75;
+            --cor-destaque-hover: #86535B;
+            --fonte-titulos: 'Playfair Display', serif;
+            --fonte-texto: 'Inter', sans-serif;
+        }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: var(--cor-fundo);
+            color: var(--cor-texto);
+            font-family: var(--fonte-texto);
+            line-height: 1.8;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: var(--fonte-titulos);
+            font-weight: 400;
+            letter-spacing: 1px;
+            margin: 0;
+        }
+
+        p { color: var(--cor-texto-claro); }
+
+        a { text-decoration: none; color: inherit; transition: 0.3s; }
+        a:hover { color: var(--cor-destaque); }
+
+        .content-wrapper {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* --- BOTÕES --- */
+        .btn {
+            display: inline-block;
+            padding: 15px 30px;
+            border: 1px solid var(--cor-destaque);
+            color: var(--cor-destaque);
+            text-decoration: none;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            letter-spacing: 2px;
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            background-color: var(--cor-destaque);
+            color: #fff;
+        }
+
+        .btn-solid {
+            background-color: var(--cor-destaque);
+            color: #fff;
+        }
+        .btn-solid:hover {
+            background-color: var(--cor-destaque-hover);
+            color: #fff;
+        }
+
+        .btn-outline {
+            display: inline-block;
+            padding: 12px 25px;
+            border: 1px solid var(--cor-destaque);
+            color: var(--cor-destaque);
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            letter-spacing: 2px;
+            transition: 0.3s;
+        }
+
+        .btn-outline:hover {
+            background-color: var(--cor-destaque);
+            color: #fff;
+        }
+
+        /* --- HEADER --- */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 20px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(252, 249, 249, 0.95);
+            border-bottom: 1px solid rgba(163, 109, 117, 0.15);
+            z-index: 100;
+            box-sizing: border-box;
+            backdrop-filter: blur(5px);
+        }
+
+        .logo {
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: var(--cor-destaque);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .nav-link {
+            color: var(--cor-texto);
+            font-size: 0.9rem;
+            font-weight: 400;
+        }
+
+        .nav-link.active {
+            color: var(--cor-destaque);
+            font-weight: 600;
+        }
+
+        .nav-divider {
+            width: 1px;
+            height: 16px;
+            background-color: rgba(163, 109, 117, 0.25);
+        }
+
+        /* --- PAGE HERO (SUBPÁGINAS) --- */
+        .page-hero {
+            padding: 130px 20px 55px;
+            background-color: var(--cor-fundo);
+            border-bottom: 1px solid rgba(163, 109, 117, 0.12);
+            text-align: center;
+        }
+
+        .page-hero h1 {
+            font-size: 2.8rem;
+            color: var(--cor-texto);
+            margin-bottom: 12px;
+        }
+
+        .page-hero .subtitle {
+            font-family: var(--fonte-titulos);
+            font-style: italic;
+            font-size: 1.2rem;
+            color: var(--cor-destaque);
+            margin: 0;
+        }
+
+        /* --- CARROSSEL DE COLEÇÃO --- */
+        .carousel-section {
+            padding: 110px 20px 60px;
+            background-color: var(--cor-fundo-secundario);
+            border-bottom: 1px solid rgba(163, 109, 117, 0.1);
+        }
+
+        .carousel-section.compact-top {
+            padding-top: 60px;
+        }
+
+        .carousel-header {
+            max-width: 1000px;
+            margin: 0 auto 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+        }
+
+        .carousel-collection-name {
+            font-family: var(--fonte-titulos);
+            color: var(--cor-destaque);
+            font-size: 1.1rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .carousel-container {
+            display: flex;
+            gap: 20px;
+            overflow-x: auto;
+            max-width: 1000px;
+            margin: 0 auto;
+            padding-bottom: 10px;
+            scrollbar-width: thin;
+        }
+
+        .carousel-container::-webkit-scrollbar { height: 4px; }
+        .carousel-container::-webkit-scrollbar-thumb { background: var(--cor-destaque); border-radius: 2px; }
+
+        .carousel-item {
+            min-width: 130px;
+            text-align: center;
+            opacity: 0.6;
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+
+        .carousel-item.active {
+            opacity: 1;
+            transform: translateY(-4px);
+        }
+
+        .carousel-item:hover { opacity: 1; }
+
+        .carousel-cover {
+            width: 130px;
+            height: 195px;
+            object-fit: cover;
+            box-shadow: 0 8px 20px rgba(74, 63, 65, 0.12);
+            margin-bottom: 12px;
+            border-radius: 3px;
+        }
+
+        /* --- DESTAQUE / LANÇAMENTO RECENTE --- */
+        .featured-release {
+            padding: 80px 20px;
+            background-color: var(--cor-fundo);
+            border-bottom: 1px solid rgba(163, 109, 117, 0.1);
+        }
+
+        .featured-container {
+            max-width: 900px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            gap: 50px;
+        }
+
+        .featured-image-wrapper {
+            flex: 1;
+            text-align: center;
+        }
+
+        .featured-image-wrapper img {
+            width: 100%;
+            max-width: 320px;
+            height: auto;
+            box-shadow: 0 15px 35px rgba(74, 63, 65, 0.15);
+            transition: transform 0.3s ease;
+        }
+
+        .featured-image-wrapper img:hover {
+            transform: scale(1.02);
+        }
+
+        .featured-info {
+            flex: 1.2;
+        }
+
+        .featured-info h2 {
+            font-size: 2.8rem;
+            line-height: 1.1;
+            margin-bottom: 15px;
+            color: var(--cor-texto);
+        }
+
+        .featured-info p {
+            font-size: 1.05rem;
+            margin-bottom: 25px;
+        }
+
+        .book-tag {
+            color: var(--cor-destaque);
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            margin-bottom: 15px;
+            font-weight: 600;
+            display: block;
+        }
+
+        /* --- SECÇÃO TERRITÓRIOS (3 SECÇÕES NA MONTRA PRINCIPAL) --- */
+        .territories-section {
+            padding: 80px 20px;
+            background-color: var(--cor-fundo-secundario);
+        }
+
+        .territories-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .territory-card {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            background-color: var(--cor-fundo);
+            padding: 40px 30px;
+            border-radius: 4px;
+            border-top: 3px solid var(--cor-destaque);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.03);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            text-decoration: none;
+        }
+
+        .territory-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 12px 28px rgba(74, 63, 65, 0.08);
+        }
+
+        .territory-card h3 {
+            font-size: 1.9rem;
+            color: var(--cor-texto);
+            margin-bottom: 12px;
+        }
+
+        .territory-card p {
+            font-family: var(--fonte-titulos);
+            font-style: italic;
+            font-size: 1.05rem;
+            color: var(--cor-texto-claro);
+            margin: 0 0 30px 0;
+            line-height: 1.6;
+        }
+
+        /* --- SECÇÃO ENSAIOS & CRÓNICAS --- */
+        .essays-section {
+            padding: 70px 20px 80px;
+            background-color: var(--cor-fundo-secundario);
+        }
+
+        .section-header {
+            max-width: 1000px;
+            margin: 0 auto 40px;
+            text-align: left;
+        }
+
+        .section-header h2 {
+            color: var(--cor-destaque);
+            font-size: 2rem;
+            border-bottom: 1px solid rgba(163, 109, 117, 0.2);
+            padding-bottom: 15px;
+            margin-bottom: 0;
+        }
+
+        .essays-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 40px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .essay-card {
+            display: flex;
+            flex-direction: column;
+            text-decoration: none;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            background-color: var(--cor-fundo);
+            padding: 20px;
+            border-radius: 4px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.03);
+        }
+
+        .essay-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.06);
+        }
+
+        .essay-image {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            border-radius: 2px;
+            margin-bottom: 20px;
+            border: 1px solid rgba(163, 109, 117, 0.1);
+        }
+
+        .essay-card h3 {
+            font-size: 1.5rem;
+            margin: 0 0 15px 0;
+            color: var(--cor-texto);
+        }
+
+        .essay-card p {
+            font-size: 0.95rem;
+            line-height: 1.7;
+            margin: 0 0 15px 0;
+        }
+
+        .read-more {
+            display: inline-block;
+            font-size: 0.85rem;
+            color: var(--cor-destaque);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-top: auto;
+        }
+
+        .read-more::after {
+            content: ' →';
+            transition: margin-left 0.3s ease;
+        }
+
+        .essay-card:hover .read-more::after,
+        .territory-card:hover .read-more::after {
+            margin-left: 5px;
+        }
+
+        .back-wrapper {
+            max-width: 1000px;
+            margin: 50px auto 0;
+        }
+
+        .back-link {
+            display: inline-block;
+            font-size: 0.9rem;
+            color: var(--cor-destaque);
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+
+        .back-link:hover {
+            color: var(--cor-destaque-hover);
+        }
+
+        /* --- MANIFESTO --- */
+        .manifesto {
+            padding: 80px 20px;
+            text-align: center;
+            background-color: var(--cor-fundo);
+            border-top: 1px solid rgba(163, 109, 117, 0.1);
+        }
+
+        /* --- SOBRE O AUTOR --- */
+        .author-section {
+            padding: 90px 20px;
+            background-color: var(--cor-fundo-secundario);
+            display: flex;
+            justify-content: center;
+            border-top: 1px solid rgba(163, 109, 117, 0.1);
+        }
+
+        .author-container {
+            max-width: 1000px;
+            display: flex;
+            align-items: center;
+            gap: 60px;
+        }
+
+        .author-photo-wrapper {
+            flex-shrink: 0;
+            position: relative;
+        }
+
+        .author-photo {
+            width: 280px;
+            height: 280px;
+            border-radius: 50%;
+            object-fit: cover;
+            box-shadow: 0 15px 35px rgba(74, 63, 65, 0.12);
+            border: 6px solid var(--cor-fundo);
+        }
+
+        .author-info h2 {
+            font-size: 2.3rem;
+            margin-bottom: 20px;
+            color: var(--cor-texto);
+        }
+
+        .author-info p {
+            font-size: 1.05rem;
+            margin-bottom: 18px;
+            line-height: 1.8;
+        }
+
+        /* --- RESPONSIVIDADE MOBILE --- */
+        @media (max-width: 900px) {
+            header {
+                padding: 15px 20px;
+                flex-direction: column;
+                gap: 12px;
+            }
+            nav {
+                justify-content: center;
+                gap: 12px;
+            }
+            .nav-divider { display: none; }
+            .carousel-section { padding-top: 150px; }
+            .page-hero { padding-top: 155px; }
+            .page-hero h1 { font-size: 2.2rem; }
+            .featured-container { flex-direction: column; text-align: center; gap: 30px; }
+            .featured-info h2 { font-size: 2.2rem; }
+            .territories-grid { grid-template-columns: 1fr; gap: 20px; }
+            .author-container { flex-direction: column; text-align: center; gap: 30px; }
+            .author-photo { width: 200px; height: 200px; }
+            .section-header h2 { font-size: 1.6rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HEADER -->
+    <header>
+        <a href="livros.html" class="logo">AESTUS NÓMADA EDIÇÕES</a>
+        <nav>
+            <a href="terra_firme.html" class="nav-link">Terra Firme</a>
+            <a href="ao_largo.html" class="nav-link active">Ao Largo</a>
+            <a href="mares.html" class="nav-link">Marés</a>
+            <span class="nav-divider" aria-hidden="true"></span>
+            <a href="../../index.html" class="nav-link">Voltar a Catering</a>
+            <a href="livros/OLdE/livro_OLdE_AGdS.html#comprar" class="btn btn-solid" style="padding: 10px 20px; font-size: 0.8rem; margin: 0;">Comprar Livro</a>
+        </nav>
+    </header>
+
+    <!-- CABEÇALHO DA SECÇÃO -->
+    <section class="page-hero">
+        <div class="content-wrapper">
+            <h1>Ao Largo</h1>
+            <p class="subtitle">Histórias e ensaios que se afastam da costa.</p>
+        </div>
+    </section>
+
+    <!-- SECÇÃO HISTÓRIAS E ENSAIOS -->
+    <section class="essays-section">
+        <div class="essays-grid">
+
+            <!-- ENSAIO 1 -->
+            <a href="ensaios/estaleiro_na_falesia.html" class="essay-card">
+                <img src="ensaios/imagens/estaleiro_na_falesia.jpg" alt="Estrada rumo ao sol e falésia" class="essay-image">
+                <h3>Estaleiro na Falésia</h3>
+                <p>No cimo da falésia há uma casa que nunca está acabada. Ninguém questiona o motivo. Reconhecem-na com a naturalidade com que se reconhece o sol, e a quem pergunta encolhem os ombros: é uma casa que não se acaba.</p>
+                <span class="read-more">Ler Ensaio</span>
+            </a>
+
+            <!-- ENSAIO 2 -->
+            <a href="ensaios/a_beleza_de_uma_desarrumacao.html" class="essay-card">
+                <img src="ensaios/imagens/a_beleza_de_uma_desarrumacao.jpeg" alt="Olhar ao espelho" class="essay-image">
+                <h3>A Beleza de uma Desarrumação</h3>
+                <p>Enquanto escovava os dentes, parou a observar-se ao espelho. Ficou ali, imóvel, pouco menos de um minuto. Pousou a escova, ainda cheia de espuma, na borda do lavatório. O seu olhar desceu para a bancada de pedra.</p>
+                <span class="read-more">Ler Ensaio</span>
+            </a>
+
+            <!-- ENSAIO 3 -->
+            <a href="ensaios/inventario_para_o_fim_do_mundo.html" class="essay-card">
+                <img src="ensaios/imagens/inventario_para_o_fim_do_mundo.jpg" alt="Inventário para o Fim do Mundo" class="essay-image">
+                <h3>Inventário para o Fim do Mundo</h3>
+                <p>Ninguém soube ao certo como se soube. Na terça-feira à noite o mundo ainda não tinha data para acabar e na quarta-feira de manhã toda a gente sabia que acabava no sábado, às cinco e quarenta e dois da tarde...</p>
+                <span class="read-more">Ler Ensaio</span>
+            </a>
+
+            <!-- ENSAIO 4 -->
+            <a href="ensaios/o_velorio_dos_peixinhos.html" class="essay-card">
+                <img src="ensaios/imagens/o_velorio_dos_peixinhos.jpg" alt="Boca de incêndio em calçada portuguesa com flores" class="essay-image">
+                <h3>O Velório dos Peixinhos</h3>
+                <p>Era uma rua como as outras. Era uma rua que não vem nos guias turísticos. A vizinhança mal se conhecia. Os poucos que metiam conversa eram tão poucos que se diria viverem na mesma casa. Na rua não brincavam crianças, e só de vez em quando passava alguém a passear o seu quatro patas, com voz de despacho...</p>
+                <span class="read-more">Ler Ensaio</span>
+            </a>
+
+            <!-- ENSAIO 5 -->
+            <a href="ensaios/amor_que_te_quero.html" class="essay-card">
+                <img src="ensaios/imagens/amor_que_te_quero.jpg" alt="amor que te quero" class="essay-image">
+                <h3>Amor, que te quero</h3>
+                <p>Antes de entrar no turno, a Teresa foi ao café do costume, naquela esquina ensolarada do bairro. Ali, gostava de desfrutar do seu café com um delicioso pastel de nata enquanto os raios do sol da manhã banhavam apenas a sua face. Cada pedaço de pastel de nata demorava-se na sua boca até se desfazer completamente.</p>
+                <span class="read-more">Ler Ensaio</span>
+            </a>
+
+            <!-- ENSAIO 6 -->
+            <a href="ensaios/o_homem_que_provava_cafe.html" class="essay-card">
+                <img src="ensaios/imagens/o_homem_que_provava_cafe.jpg" alt="o homem que provava café" class="essay-image">
+                <h3>O Homem que Provava Café e Não Abria a Carta</h3>
+                <p>O café chegou aromático, como era costume. Há um ritual associado à sua toma. Primeiro cheiro profundamente, para sentir os aromas delicados daquela fermentação e torras de especialidade. Esta inspiração repete-se normalmente uma ou duas vezes, conforme os aromas identificados e a...</p>
+                <span class="read-more">Ler Ensaio</span>
+            </a>
+
+            <!-- ENSAIO 7 -->
+            <a href="ensaios/sentes_falta_de_amar_ou.html" class="essay-card">
+                <img src="ensaios/imagens/sentes_falta_de_amar_ou.jpg" alt="falta de amar ou falta de" class="essay-image">
+                <h3>Sentes falta de amar ou de seres precisa?</h3>
+                <p>O círculo tinha-se desfeito há meia hora. Os outros tinham ido para o refeitório, e o salão de madeira cheirava a lenha e a chá de cidreira esquecido nas canecas. Maria ficou sentada na almofada, de joelhos puxados contra o peito. Laura não lhe perguntou se estava bem. Arrastou a sua...</p>
+                <span class="read-more">Ler Ensaio</span>
+            </a>
+
+            <!-- ENSAIO 8 -->
+            <a href="ensaios/para_la_ou_para_longe.html" class="essay-card">
+                <img src="ensaios/imagens/para_la_ou_para_longe.jpg" alt="Aqui ou ali" class="essay-image">
+                <h3>Para lá ou para longe?</h3>
+                <p>Simão afastara-se do grupo depois do jantar. Estava sentado no muro baixo do tanque, de costas para as luzes da casa, a enrolar um cigarro que não acendia. Laura, a orientadora do retiro, veio pelo carreiro de terra sem lanterna, sentou-se no mesmo muro, a dois metros dele, e ficou a olhar para o mesmo escuro. — Não o acendes?</p>
+                <span class="read-more">Ler Ensaio</span>
+            </a>
+
+            <!-- ENSAIO 9 -->
+            <a href="ensaios/em_queda_livre.html" class="essay-card">
+                <img src="ensaios/imagens/em_queda_livre.jpg" alt="Queda livre" class="essay-image">
+                <h3>Em queda livre</h3>
+                <p>No rebordo daquele pequeno muro, observo o horizonte. Não é retilíneo como quando contemplamos o mar num final de tarde e o sol se esconde para lá do limite da curvatura da terra, dourado, queimado, cansado. Este horizonte é recortado por prédios e um fumo denso de poluição...</p>
+                <span class="read-more">Ler Ensaio</span>
+            </a>
+
+        </div>
+
+        <div class="back-wrapper">
+            <a href="livros.html" class="back-link">← Voltar à página principal</a>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer style="background-color: var(--cor-fundo); color: var(--cor-texto); padding: 60px 20px; text-align: center; border-top: 1px solid rgba(163, 109, 117, 0.15);">
+        <div style="max-width: 600px; margin: 0 auto;">
+            <h3 style="color: var(--cor-destaque); font-family: var(--fonte-titulos); margin-bottom: 20px; letter-spacing: 2px; text-transform: uppercase;">Aestus Nómada</h3>
+            <p style="font-size: 0.95em; color: var(--cor-texto-claro); margin-bottom: 30px;">
+                Caldas da Rainha, Portugal<br>
+                <a href="mailto:info@aestus.pt" style="color: var(--cor-destaque);">info@aestus.pt</a>
+            </p>
+            <div style="font-size: 0.85em; color: var(--cor-texto-claro);">
+                &copy; 2026 Aestus. Todos os direitos reservados.
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
