@@ -284,16 +284,6 @@
             line-height: 1.2;
         }
 
-        .featured-image,
-        .featured-video {
-            width: 100%;
-            height: auto;
-            display: block;
-            margin: 0 auto 40px auto;
-            border-radius: 4px;
-            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
-        }
-
         article p {
             margin-bottom: 24px;
             text-align: justify;
@@ -319,6 +309,27 @@
 
         .back-link:hover {
             color: var(--cor-destaque-hover);
+        }
+
+        .featured-image {
+            width: 100%;
+            height: auto;
+            display: block;
+            margin: 0 auto 40px auto;
+            border-radius: 4px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .featured-video {
+            width: 100%;
+            max-width: 300px; /* Controla a largura máxima do vídeo vertical */
+            max-height: 520px; /* Garante que cabe sempre no ecrã sem scroll excessivo */
+            height: auto;
+            display: block;
+            margin: 0 auto 40px auto;
+            border-radius: 6px;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
+            background-color: #000;
         }
 
         /* --- RESPONSIVIDADE --- */
