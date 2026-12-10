@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Já te disse hoje? | Marés — Aestus Nómada Edições</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    <style>
+        /* --- CONFIGURAÇÕES GERAIS (PALETA ROSA VELHO PASTEL) --- */
+        :root {
+            --cor-fundo: #FCF9F9;
+            --cor-fundo-secundario: #F3EAEB;
+            --cor-texto: #4A3F41;
+            --cor-texto-claro: #736567;
+            --cor-destaque: #A36D75;
+            --cor-destaque-hover: #86535B;
+            --fonte-titulos: 'Playfair Display', serif;
+            --fonte-texto: 'Inter', sans-serif;
+        }
+
+        body {
+            font-family: var(--fonte-texto);
+            line-height: 1.6;
+            color: var(--cor-texto);
+            background-color: var(--cor-fundo);
+            margin: 0;
+            padding: 0;
+            padding-top: 90px;
+        }
+
+        body.menu-open {
+            overflow: hidden;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: 0.3s;
+        }
+
+        /* --- BOTÕES --- */
+        .btn {
+            display: inline-block;
+            padding: 15px 30px;
+            border: 1px solid var(--cor-destaque);
+            color: var(--cor-destaque);
+            text-decoration: none;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            letter-spacing: 2px;
+            transition: 0.3s;
+            text-align: center;
+        }
+
+        .btn-solid {
+            background-color: var(--cor-destaque);
+            color: #fff;
+        }
+
+        .btn-solid:hover {
+            background-color: var(--cor-destaque-hover);
+            color: #fff;
+        }
+
+        /* --- HEADER COMPACTO --- */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 70px;
+            padding: 0 32px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(252, 249, 249, 0.96);
+            border-bottom: 1px solid rgba(163, 109, 117, 0.15);
+            z-index: 100;
+            box-sizing: border-box;
+            backdrop-filter: blur(6px);
+        }
+
+        .logo {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: var(--cor-destaque);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            white-space: nowrap;
+        }
+
+        .menu-toggle {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: transparent;
+            border: 1px solid rgba(163, 109, 117, 0.35);
+            border-radius: 3px;
+            padding: 8px 14px;
+            color: var(--cor-texto);
+            font-family: var(--fonte-texto);
+            font-size: 0.82rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            cursor: pointer;
+            transition: all 0.25s ease;
+        }
+
+        .menu-toggle:hover {
+            border-color: var(--cor-destaque);
+            color: var(--cor-destaque);
+        }
+
+        .hamburger {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            width: 18px;
+        }
+
+        .hamburger span {
+            display: block;
+            height: 1.5px;
+            width: 100%;
+            background-color: currentColor;
+            transition: 0.25s;
+        }
+
+        /* --- MENU VERTICAL (GAVETA LATERAL) --- */
+        .menu-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(74, 63, 65, 0.35);
+            backdrop-filter: blur(2px);
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s ease, visibility 0.3s ease;
+            z-index: 190;
+        }
+
+        .menu-backdrop.open {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .side-nav {
+            position: fixed;
+            top: 0;
+            right: 0;
+            width: 300px;
+            max-width: 85vw;
+            height: 100vh;
+            background-color: var(--cor-fundo);
+            border-left: 1px solid rgba(163, 109, 117, 0.18);
+            box-shadow: -10px 0 30px rgba(74, 63, 65, 0.12);
+            transform: translateX(100%);
+            transition: transform 0.3s ease;
+            z-index: 200;
+            display: flex;
+            flex-direction: column;
+            padding: 24px 28px 32px;
+            box-sizing: border-box;
+            overflow-y: auto;
+        }
+
+        .side-nav.open {
+            transform: translateX(0);
+        }
+
+        .side-nav-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 18px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid rgba(163, 109, 117, 0.15);
+        }
+
+        .side-nav-title {
+            font-family: var(--fonte-titulos);
+            font-size: 0.95rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--cor-destaque);
+        }
+
+        .menu-close {
+            background: transparent;
+            border: none;
+            font-size: 1.7rem;
+            line-height: 1;
+            color: var(--cor-texto-claro);
+            cursor: pointer;
+            padding: 4px 8px;
+            transition: color 0.2s;
+        }
+
+        .menu-close:hover {
+            color: var(--cor-destaque);
+        }
+
+        .side-nav-links {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .side-nav-link {
+            display: flex;
+            flex-direction: column;
+            padding: 12px 14px;
+            border-radius: 4px;
+            color: var(--cor-texto);
+            transition: background-color 0.2s, color 0.2s;
+        }
+
+        .side-nav-link:hover {
+            background-color: var(--cor-fundo-secundario);
+            color: var(--cor-destaque);
+        }
+
+        .side-nav-link.active {
+            background-color: var(--cor-fundo-secundario);
+            color: var(--cor-destaque);
+            border-left: 3px solid var(--cor-destaque);
+            padding-left: 11px;
+        }
+
+        .side-nav-link .link-label {
+            font-family: var(--fonte-titulos);
+            font-size: 1.15rem;
+            line-height: 1.3;
+        }
+
+        .side-nav-link .link-sub {
+            font-family: var(--fonte-texto);
+            font-size: 0.78rem;
+            color: var(--cor-texto-claro);
+            margin-top: 2px;
+        }
+
+        .side-nav-divider {
+            height: 1px;
+            background-color: rgba(163, 109, 117, 0.15);
+            margin: 18px 0;
+        }
+
+        .side-nav-secondary {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            margin-top: auto;
+            padding-top: 20px;
+        }
+
+        .side-nav-back {
+            font-size: 0.9rem;
+            color: var(--cor-texto-claro);
+            padding: 8px 14px;
+        }
+
+        .side-nav-back:hover {
+            color: var(--cor-destaque);
+        }
+
+        /* --- ESTRUTURA DO ENSAIO --- */
+        article {
+            background: white;
+            padding: 40px 60px;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            max-width: 800px;
+            margin: 40px auto;
+        }
+
+        h1 {
+            font-family: var(--fonte-titulos);
+            font-size: 2.5em;
+            text-align: center;
+            margin-bottom: 30px;
+            font-weight: 400;
+            line-height: 1.2;
+        }
+
+        .featured-image {
+            width: 100%;
+            height: auto;
+            display: block;
+            margin: 0 auto 40px auto;
+            border-radius: 4px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        article p {
+            margin-bottom: 24px;
+            text-align: justify;
+            font-size: 1.1em;
+            text-indent: 1.5em;
+            color: var(--cor-texto-claro);
+        }
+
+        p:has(> span.dialogue) {
+            text-indent: 0;
+            padding-left: 1.5em;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-top: 40px;
+            font-family: var(--fonte-texto);
+            text-decoration: none;
+            color: var(--cor-destaque);
+            font-size: 0.9em;
+            transition: color 0.3s;
+        }
+
+        .back-link:hover {
+            color: var(--cor-destaque-hover);
+        }
+
+        /* --- RESPONSIVIDADE --- */
+        @media (max-width: 900px) {
+            header {
+                padding: 0 18px;
+                height: 64px;
+            }
+            .logo {
+                font-size: 0.95rem;
+                letter-spacing: 1.5px;
+            }
+            .menu-toggle .menu-label {
+                display: none;
+            }
+            .menu-toggle {
+                padding: 9px 10px;
+            }
+        }
+
+        @media (max-width: 600px) {
+            body {
+                padding-top: 80px;
+            }
+            article {
+                padding: 30px 20px;
+                margin: 20px;
+            }
+            h1 {
+                font-size: 2em;
+            }
+            article p {
+                text-indent: 1em;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HEADER -->
+    <header>
+        <a href="../../livros.html" class="logo">AESTUS NÓMADA EDIÇÕES</a>
+        <button class="menu-toggle" id="menuToggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="sideNav">
+            <span class="menu-label">Menu</span>
+            <span class="hamburger" aria-hidden="true">
+                <span></span>
+                <span></span>
+                <span></span>
+            </span>
+        </button>
+    </header>
+
+    <!-- MENU VERTICAL (GAVETA LATERAL) -->
+    <div class="menu-backdrop" id="menuBackdrop"></div>
+    <nav class="side-nav" id="sideNav" aria-label="Navegação principal">
+        <div class="side-nav-header">
+            <span class="side-nav-title">Navegação</span>
+            <button class="menu-close" id="menuClose" aria-label="Fechar menu">&times;</button>
+        </div>
+
+        <div class="side-nav-links">
+            <a href="../../livros.html" class="side-nav-link">
+                <span class="link-label">Início</span>
+                <span class="link-sub">Aestus Nómada Edições</span>
+            </a>
+            <a href="../../terra_firme.html" class="side-nav-link">
+                <span class="link-label">Terra Firme</span>
+                <span class="link-sub">Os livros</span>
+            </a>
+            <a href="../../ao_largo.html" class="side-nav-link">
+                <span class="link-label">Ao Largo</span>
+                <span class="link-sub">Histórias e ensaios que se afastam da costa</span>
+            </a>
+            <a href="../../mares.html" class="side-nav-link active">
+                <span class="link-label">Marés</span>
+                <span class="link-sub">Textos que vêm e vão</span>
+            </a>
+        </div>
+
+        <div class="side-nav-secondary">
+            <div class="side-nav-divider" style="margin: 0;"></div>
+            <a href="../../../index.html" class="side-nav-back">← Voltar a Catering (Aestus.pt)</a>
+            <a href="../../livros/OLdE/livro_OLdE_AGdS.html#comprar" class="btn btn-solid" style="padding: 12px 20px; font-size: 0.82rem;">Comprar Livro</a>
+        </div>
+    </nav>
+
+    <article>
+        <h1>Já te disse hoje?</h1>
+
+        <img src="imagens/ja_te_disse_hoje.jpg" alt="Homem visto de trás sentado numa esplanada junto ao rio Tejo em Lisboa a beber café numa caneca ao nascer do sol" class="featured-image">
+
+        <p>Como todas as manhãs de verão, Emília acabou a corrida no café da esquina, antes de subir para casa e se preparar para mais um dia de trabalho.</p>
+
+        <p>E, como sempre, à porta do café estava aquele homem solitário, de barbas fartas, a beber devagar um abatanado numa caneca de loiça, das de casa, que o dono do café lhe guardava. Cumprimentava-a com cordialidade, quase sem a olhar. Emília respondia com um sorriso que suspeitava ele nunca ver. O olhar dele nunca se desviava do sol. Mas o cumprimento estava sempre lá.</p>
+
+        <p>Naquele dia, Emília sentia-se mais leve, com mais tempo. O trabalho estava orientado, o sol pedia atenção e o corpo pedia-lhe uma pausa na rotina. Decidiu sentar-se na esplanada, a uns escassos dois metros daquele homem de olhar fixo no horizonte. Emília voltou-se também para o sol.</p>
+
+        <p>O olhar dele era sereno, mas havia na expressão uma certa nostalgia.</p>
+
+        <p><span class="dialogue">— Desculpe… já lhe disse... que aprecio muito o seu cumprimento de manhã? Raramente se faz isso hoje em dia, numa cidade tão movimentada. Obrigada.</span></p>
+
+        <p>O homem não olhou para ela. Sorriu levemente. Inspirou devagar, encheu os pulmões e deixou o ar sair, também devagar. Por fim, olhou para Emília. Era um olhar terno, cuidado. Voltou a olhar o horizonte. Bebeu o último gole do abatanado e pousou a caneca com o cuidado de quem pousa uma borboleta.</p>
+
+        <p><span class="dialogue">— Essa observação que acabou de fazer… — fez uma pausa — fez-me parar e recuar no tempo.</span></p>
+
+        <p><span class="dialogue">— Desculpe… não queria t…</span></p>
+
+        <p>O homem fez um leve sinal com a mão. Mal a mexeu, mas notou-se claramente que pedia uma pausa. Voltou a olhar para Emília.</p>
+
+        <p><span class="dialogue">— Eu é que peço desculpa. Não fui claro.</span></p>
+
+        <p>Girou ligeiramente a cadeira na direção dela. Quando voltou a falar, não parecia estar a conversar. Era como se já não estivesse ali, e deixasse, à vista dela, uma coisa que nunca tinha dito a ninguém.</p>
+
+        <p><span class="dialogue">— Há momentos que nos marcam, sabe? Houve um que me marcou pela graça, por uma beleza que eu não esperava e por uma certeza que me arrebatou. E que acabou por ditar os onze anos que se lhe seguiram.</span></p>
+
+        <p>Fez uma pausa para olhar o sol, de olhos semicerrados. Depois pousou os cotovelos nos joelhos e inclinou-se para ela, e a distância entre os dois encurtou.</p>
+
+        <p><span class="dialogue">— Lembro-me de, nesse exato momento, desviar o olhar para a varanda do quarto. Do outro lado da marginal, um tipo perdeu o controlo do carro, galgou o passeio e espatifou-se num pequeno jardim. Saiu do carro e ficou de mãos na cabeça, a ver o fumo sair do capô. O mar não se alterou. O sol continuou a nascer. E deste lado da varanda, nada mudou: a mesma graça, a mesma beleza, a mesma certeza. E ela estava ali, deitada, ainda a dormir, sem saber de nada. Seguiram-se onze anos. De felicidade, sonhos, desafios e aprendizagens. De emoções, partilhas e muita cumplicidade. — O rosto abriu-se-lhe num sorriso que não conseguiu conter — De surpresas, desejo, amor e muita paixão. Onze anos com a mesma pergunta: já te disse hoje?</span></p>
+
+        <p>Por fim suspirou e olhou para o chão, para as botas gastas, já a pedir renovação.</p>
+
+        <p><span class="dialogue">— Hoje diria outra coisa.</span></p>
+
+        <p>Levantou-se, ajeitou as calças e a t-shirt, e olhou para Emília como quem se despede.</p>
+
+        <p><span class="dialogue">— Que sinto por ela amizade com amor. E que lhe desejo, de verdade, que seja muito feliz.</span></p>
+
+        <p>Afastou-se e seguiu o seu caminho. Emília ficou a vê-lo ir, devagar, firme, como quem tem todo o tempo do mundo. Parecia ter.</p>
+
+        <p>Bebeu o seu café e subiu para casa. Joana estava a levantar-se, ainda sonolenta. Aquela sonolência típica da adolescência, de quem tem um dia de tarefas pela frente quando lhe apetecia outra coisa, sem nunca saber dizer qual.</p>
+
+        <p>Emília abraçou-a por trás, como quem abraça um enorme urso de peluche, e murmurou-lhe ao ouvido:</p>
+
+        <p><span class="dialogue">— Já te disse hoje?</span></p>
+
+        <p>Joana olhou para a mãe, desconfiada.</p>
+
+        <p><span class="dialogue">— Hã?</span></p>
+
+        <p><span class="dialogue">— Que te amo. És a melhor filha do mundo.</span></p>
+
+        <p>Joana afastou-se a revirar os olhos.</p>
+
+        <p><span class="dialogue">— Mãe, sou a tua única filha. Duh!</span></p>
+
+        <p>Emília ficou a vê-la afastar-se a refilar. No canto da boca da filha, um sorriso que ela tentou esconder e não conseguiu.</p>
+
+        <a href="../../mares.html" class="back-link">← Voltar a Marés</a>
+    </article>
+
+    <script>
+        (function () {
+            const toggleBtn = document.getElementById('menuToggle');
+            const closeBtn = document.getElementById('menuClose');
+            const sideNav = document.getElementById('sideNav');
+            const backdrop = document.getElementById('menuBackdrop');
+
+            function openMenu() {
+                sideNav.classList.add('open');
+                backdrop.classList.add('open');
+                document.body.classList.add('menu-open');
+                toggleBtn.setAttribute('aria-expanded', 'true');
+            }
+
+            function closeMenu() {
+                sideNav.classList.remove('open');
+                backdrop.classList.remove('open');
+                document.body.classList.remove('menu-open');
+                toggleBtn.setAttribute('aria-expanded', 'false');
+            }
+
+            toggleBtn.addEventListener('click', openMenu);
+            closeBtn.addEventListener('click', closeMenu);
+            backdrop.addEventListener('click', closeMenu);
+            document.addEventListener('keydown', function (e) {
+                if (e.key === 'Escape' && sideNav.classList.contains('open')) {
+                    closeMenu();
+                }
+            });
+        })();
+    </script>
+
+</body>
+</html>
