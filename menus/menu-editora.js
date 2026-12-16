@@ -20,7 +20,7 @@
         { id: 'terra-firme', label: 'Terra Firme', sub: 'The books', href: base + 'terra_firme.html' },
         { id: 'ao-largo', label: 'Ao Largo', sub: 'Stories and essays drifting from the shore', href: base + 'ao_largo.html' },
         { id: 'mares', label: 'Marés', sub: 'Texts that ebb and flow', href: base + 'mares.html' },
-        { id: 'autor', label: 'Behind the words', sub: 'Sérgio Rito', href: base + 'autor.html' }
+        { id: 'autor', label: 'Behind the words', sub: 'Sérgio Rito', href: base + 'en-autor.html' }
     ] : [
         { id: 'inicio', label: 'Início', sub: 'Aestus Nómada Edições', href: base + 'livros.html' },
         { id: 'terra-firme', label: 'Terra Firme', sub: 'Os livros', href: base + 'terra_firme.html' },
