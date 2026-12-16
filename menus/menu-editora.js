@@ -6,11 +6,22 @@
     const active = container.getAttribute('data-active') || '';
     const theme = container.getAttribute('data-theme') || 'light';
 
+    // Deteta se a página atual é em inglês (ex.: en-livros.html ou <html lang="en">)
+    const cleanPath = window.location.pathname.split('?')[0].split('#')[0];
+    const fileName = cleanPath.substring(cleanPath.lastIndexOf('/') + 1) || 'livros.html';
+    const isEn = /^en-/i.test(fileName) || document.documentElement.lang.toLowerCase().startsWith('en');
+
     // Configura aqui o Livro em Destaque e o link de Catering num único sítio:
     const livroDestaqueUrl = base + 'livros/OLdE/livro_OLdE_AGdS.html';
-    const cateringUrl = base + '../index.html';
+    const cateringUrl = base + (isEn ? '../en-index.html' : '../index.html');
 
-    const items = [
+    const items = isEn ? [
+        { id: 'inicio', label: 'Home', sub: 'Aestus Nómada Editions', href: base + 'livros.html' },
+        { id: 'terra-firme', label: 'Terra Firme', sub: 'The books', href: base + 'terra_firme.html' },
+        { id: 'ao-largo', label: 'Ao Largo', sub: 'Stories and essays drifting from the shore', href: base + 'ao_largo.html' },
+        { id: 'mares', label: 'Marés', sub: 'Texts that ebb and flow', href: base + 'mares.html' },
+        { id: 'autor', label: 'Behind the words', sub: 'Sérgio Rito', href: base + 'autor.html' }
+    ] : [
         { id: 'inicio', label: 'Início', sub: 'Aestus Nómada Edições', href: base + 'livros.html' },
         { id: 'terra-firme', label: 'Terra Firme', sub: 'Os livros', href: base + 'terra_firme.html' },
         { id: 'ao-largo', label: 'Ao Largo', sub: 'Histórias e ensaios que se afastam da costa', href: base + 'ao_largo.html' },
@@ -78,6 +89,7 @@
                 text-transform: uppercase;
                 letter-spacing: 1.5px;
                 cursor: pointer;
+                line-height: 1;
                 transition: all 0.25s ease;
             }
 
@@ -332,21 +344,20 @@
                 color: #121212;
             }
 
-            /* --- RESPONSIVIDADE --- */
+            /* --- RESPONSIVIDADE (PALAVRA MENU SEMPRE VISÍVEL) --- */
             @media (max-width: 900px) {
                 #site-menu header {
                     padding: 0 18px;
                     height: 64px;
                 }
                 #site-menu .logo {
-                    font-size: 0.95rem;
+                    font-size: 0.92rem;
                     letter-spacing: 1.5px;
                 }
-                #site-menu .menu-toggle .menu-label {
-                    display: none;
-                }
                 #site-menu .menu-toggle {
-                    padding: 9px 10px;
+                    padding: 7px 10px;
+                    font-size: 0.75rem;
+                    gap: 8px;
                 }
             }
         `;
@@ -356,7 +367,7 @@
     container.innerHTML = `
         <header>
             <a href="${base}livros.html" class="logo">AESTUS NÓMADA EDIÇÕES</a>
-            <button class="menu-toggle" id="menuToggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="sideNav">
+            <button type="button" class="menu-toggle" id="menuToggle" aria-label="${isEn ? 'Open menu' : 'Abrir menu'}" aria-expanded="false" aria-controls="sideNav">
                 <span class="menu-label">Menu</span>
                 <span class="hamburger" aria-hidden="true">
                     <span></span>
@@ -367,10 +378,10 @@
         </header>
 
         <div class="menu-backdrop" id="menuBackdrop"></div>
-        <nav class="side-nav" id="sideNav" aria-label="Navegação principal">
+        <nav class="side-nav" id="sideNav" aria-label="${isEn ? 'Main navigation' : 'Navegação principal'}">
             <div class="side-nav-header">
-                <span class="side-nav-title">Navegação</span>
-                <button class="menu-close" id="menuClose" aria-label="Fechar menu">&times;</button>
+                <span class="side-nav-title">${isEn ? 'Navigation' : 'Navegação'}</span>
+                <button type="button" class="menu-close" id="menuClose" aria-label="${isEn ? 'Close menu' : 'Fechar menu'}">&times;</button>
             </div>
 
             <div class="side-nav-links">
@@ -379,8 +390,8 @@
 
             <div class="side-nav-secondary">
                 <div class="side-nav-divider"></div>
-                <a href="${cateringUrl}" class="side-nav-back">← Voltar a Catering (Aestus.pt)</a>
-                <a href="${livroDestaqueUrl}" class="btn-destaque">Livro em destaque</a>
+                <a href="${cateringUrl}" class="side-nav-back">${isEn ? '← Back to Catering (Aestus.pt)' : '← Voltar a Catering (Aestus.pt)'}</a>
+                <a href="${livroDestaqueUrl}" class="btn-destaque">${isEn ? 'Featured Book' : 'Livro em destaque'}</a>
             </div>
         </nav>
     `;
