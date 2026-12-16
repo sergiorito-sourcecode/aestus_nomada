@@ -20,7 +20,7 @@
         { id: 'inicio', label: 'Home', href: base + 'en-index.html' },
         { id: 'eventos', label: 'Private Events', href: base + 'en-consumer.html' },
         { id: 'corporate', label: 'Corporate / B2B', href: base + 'en-corporate.html' },
-        { id: 'fogo', label: 'Behind the fire 🔥', href: base + 'autor.html' },
+        { id: 'fogo', label: 'Behind the fire 🔥', href: base + 'en-autor.html' },
         { id: 'livros', label: 'Fiction Literature', href: base + 'livros.html' }
     ] : [
         { id: 'inicio', label: 'Início', href: base + 'index.html' },
