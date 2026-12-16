@@ -7,11 +7,11 @@
     const isEn = /^en-/i.test(fileName) || document.documentElement.lang.toLowerCase().startsWith('en');
 
     const items = isEn ? [
-        { label: 'Back top Catering · Live Fire', href: 'en-index.html' },
-        { label: 'Back to Literature · Editions', href: 'livros.html' }
+        { label: 'Back to Catering', sub: 'Live fire', href: 'en-index.html' },
+        { label: 'Back to Literature', sub: 'Editions', href: 'livros.html' }
     ] : [
-        { label: 'Voltar ao Catering · O Fogo', href: 'index.html' },
-        { label: 'Voltar à Literatura · Edições', href: 'livros.html' }
+        { label: 'Voltar ao Catering', sub: 'O fogo', href: 'index.html' },
+        { label: 'Voltar à Literatura', sub: 'Edições', href: 'livros.html' }
     ];
 
     const styleId = 'aestus-autor-menu-styles';
@@ -106,14 +106,15 @@
                 background-color: currentColor;
             }
 
+            /* --- BACKDROP E DRAWER (ABA DO HEADER PARA MANTER BANDEIRAS E MENU VISÍVEIS) --- */
             #autor-menu .autor-backdrop {
                 position: fixed;
                 inset: 0;
-                background: rgba(0, 0, 0, 0.65);
+                background: rgba(0, 0, 0, 0.6);
                 opacity: 0;
                 visibility: hidden;
                 transition: opacity 0.3s ease, visibility 0.3s ease;
-                z-index: 190;
+                z-index: 98;
             }
 
             #autor-menu .autor-backdrop.open {
@@ -128,41 +129,21 @@
                 width: 270px;
                 max-width: 82vw;
                 height: 100vh;
-                background-color: #141414;
-                border-left: 1px solid rgba(198, 168, 124, 0.2);
+                background-color: rgba(14, 14, 14, 0.98);
+                border-left: 1px solid #2a2a2a;
                 box-shadow: -10px 0 30px rgba(0, 0, 0, 0.6);
                 transform: translateX(100%);
                 transition: transform 0.3s ease;
-                z-index: 200;
+                z-index: 99;
                 display: flex;
                 flex-direction: column;
-                padding: 24px 28px 32px;
+                padding: 95px 30px 32px;
                 box-sizing: border-box;
+                overflow-y: auto;
             }
 
             #autor-menu .autor-drawer.open {
                 transform: translateX(0);
-            }
-
-            #autor-menu .drawer-top {
-                display: flex;
-                justify-content: flex-end;
-                margin-bottom: 24px;
-            }
-
-            #autor-menu .drawer-close {
-                background: transparent;
-                border: none;
-                font-size: 1.7rem;
-                line-height: 1;
-                color: #A09A90;
-                cursor: pointer;
-                padding: 4px 8px;
-                transition: color 0.2s;
-            }
-
-            #autor-menu .drawer-close:hover {
-                color: #c6a87c;
             }
 
             #autor-menu .autor-links {
@@ -170,20 +151,38 @@
                 flex-direction: column;
             }
 
-            #autor-menu .autor-links a {
-                color: #EAE6DF;
-                font-family: 'Inter', sans-serif;
-                font-size: 1rem;
+            #autor-menu .autor-link {
+                display: flex;
+                flex-direction: column;
                 text-decoration: none;
-                letter-spacing: 1px;
-                padding: 18px 4px;
-                border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+                padding: 16px 4px;
+                border-bottom: 1px solid #222;
                 transition: color 0.2s, padding-left 0.2s;
             }
 
-            #autor-menu .autor-links a:hover {
-                color: #c6a87c;
+            #autor-menu .autor-link .link-label {
+                font-family: 'Inter', sans-serif;
+                font-size: 1rem;
+                color: #fff;
+                letter-spacing: 1px;
+                line-height: 1.3;
+                transition: color 0.2s;
+            }
+
+            #autor-menu .autor-link .link-sub {
+                font-family: 'Inter', sans-serif;
+                font-size: 0.78rem;
+                color: #9E988E;
+                margin-top: 3px;
+                letter-spacing: 0.5px;
+            }
+
+            #autor-menu .autor-link:hover {
                 padding-left: 8px;
+            }
+
+            #autor-menu .autor-link:hover .link-label {
+                color: #c6a87c;
             }
 
             @media (max-width: 768px) {
@@ -209,7 +208,10 @@
     }
 
     const linksHtml = items.map(item => `
-        <a href="${item.href}">${item.label}</a>
+        <a href="${item.href}" class="autor-link">
+            <span class="link-label">${item.label}</span>
+            <span class="link-sub">${item.sub}</span>
+        </a>
     `).join('');
 
     container.innerHTML = `
@@ -233,9 +235,6 @@
 
         <div class="autor-backdrop" id="autorBackdrop"></div>
         <nav class="autor-drawer" id="autorDrawer" aria-label="${isEn ? 'Navigation' : 'Navegação'}">
-            <div class="drawer-top">
-                <button type="button" class="drawer-close" id="autorMenuClose" aria-label="${isEn ? 'Close menu' : 'Fechar menu'}">&times;</button>
-            </div>
             <div class="autor-links">
                 ${linksHtml}
             </div>
@@ -243,7 +242,6 @@
     `;
 
     const toggleBtn = document.getElementById('autorMenuToggle');
-    const closeBtn = document.getElementById('autorMenuClose');
     const drawer = document.getElementById('autorDrawer');
     const backdrop = document.getElementById('autorBackdrop');
 
