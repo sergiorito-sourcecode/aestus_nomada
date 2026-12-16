@@ -5,14 +5,10 @@
     const active = container.getAttribute('data-active') || '';
     const base = container.getAttribute('data-base') || '';
 
-    // Extrai o nome exato do ficheiro atual (sem ?query ou #hash)
     const cleanPath = window.location.pathname.split('?')[0].split('#')[0];
     const fileName = cleanPath.substring(cleanPath.lastIndexOf('/') + 1) || 'index.html';
-
-    // Deteta se a página atual é a versão em inglês
     const isEn = /^en-/i.test(fileName) || document.documentElement.lang.toLowerCase().startsWith('en');
 
-    // Converte automaticamente entre nome PT e nome EN
     const ptFile = fileName.replace(/^en-/i, '') || 'index.html';
     const enFile = /^en-/i.test(fileName) ? fileName : 'en-' + ptFile;
 
@@ -20,13 +16,13 @@
         { id: 'inicio', label: 'Home', href: base + 'en-index.html' },
         { id: 'eventos', label: 'Private Events', href: base + 'en-consumer.html' },
         { id: 'corporate', label: 'Corporate / B2B', href: base + 'en-corporate.html' },
-        { id: 'fogo', label: 'Behind the fire 🔥', href: base + 'en-autor.html' },
+        { id: 'fogo', label: 'Behind the fire 🔥', sub: 'Sérgio Rito', href: base + 'en-autor.html' },
         { id: 'livros', label: 'Fiction Literature', href: base + 'livros.html' }
     ] : [
         { id: 'inicio', label: 'Início', href: base + 'index.html' },
         { id: 'eventos', label: 'Eventos Privados', href: base + 'consumer.html' },
         { id: 'corporate', label: 'Corporate / B2B', href: base + 'corporate.html' },
-        { id: 'fogo', label: 'Por detrás do fogo 🔥', href: base + 'autor.html' },
+        { id: 'fogo', label: 'Por detrás do fogo 🔥', sub: 'Sérgio Rito', href: base + 'autor.html' },
         { id: 'livros', label: 'Literatura de Ficção', href: base + 'livros.html' }
     ];
 
@@ -153,10 +149,10 @@
                 display: flex;
                 flex-direction: column;
                 padding: 90px 30px 30px;
-                gap: 20px;
                 box-sizing: border-box;
                 transition: right 0.3s ease;
                 z-index: 99;
+                overflow-y: auto;
             }
 
             #catering-menu .vertical-nav.open {
@@ -164,19 +160,37 @@
             }
 
             #catering-menu .vertical-nav a {
+                display: flex;
+                flex-direction: column;
                 color: #fff;
                 font-family: 'Inter', sans-serif;
-                font-size: 1rem;
                 text-decoration: none;
-                letter-spacing: 1px;
-                padding-bottom: 12px;
+                padding: 15px 4px;
                 border-bottom: 1px solid #222;
                 transition: 0.3s;
+            }
+
+            #catering-menu .vertical-nav a .link-label {
+                font-size: 1rem;
+                letter-spacing: 1px;
+                line-height: 1.3;
+            }
+
+            #catering-menu .vertical-nav a .link-sub {
+                font-size: 0.78rem;
+                color: #9E988E;
+                margin-top: 3px;
+                letter-spacing: 0.5px;
+                font-weight: 400;
             }
 
             #catering-menu .vertical-nav a:hover,
             #catering-menu .vertical-nav a.active {
                 color: #c6a87c;
+                padding-left: 8px;
+            }
+
+            #catering-menu .vertical-nav a.active .link-label {
                 font-weight: 600;
             }
 
@@ -201,7 +215,10 @@
     }
 
     const linksHtml = items.map(item => `
-        <a href="${item.href}" class="${active === item.id ? 'active' : ''}">${item.label}</a>
+        <a href="${item.href}" class="${active === item.id ? 'active' : ''}">
+            <span class="link-label">${item.label}</span>
+            ${item.sub ? `<span class="link-sub">${item.sub}</span>` : ''}
+        </a>
     `).join('');
 
     container.innerHTML = `
