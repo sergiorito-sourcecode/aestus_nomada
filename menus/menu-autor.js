@@ -7,11 +7,11 @@
     const isEn = /^en-/i.test(fileName) || document.documentElement.lang.toLowerCase().startsWith('en');
 
     const items = isEn ? [
-        { label: 'Catering · Live Fire', href: 'en-index.html' },
-        { label: 'Literature · Editions', href: 'livros.html' }
+        { label: 'Back top Catering · Live Fire', href: 'en-index.html' },
+        { label: 'Back to Literature · Editions', href: 'livros.html' }
     ] : [
-        { label: 'Catering · O Fogo', href: 'index.html' },
-        { label: 'Literatura · Edições', href: 'livros.html' }
+        { label: 'Voltar ao Catering · O Fogo', href: 'index.html' },
+        { label: 'Voltar à Literatura · Edições', href: 'livros.html' }
     ];
 
     const styleId = 'aestus-autor-menu-styles';
