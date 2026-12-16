@@ -13,7 +13,6 @@
     const isEn = /^en-/i.test(fileName) || document.documentElement.lang.toLowerCase().startsWith('en');
 
     // Converte automaticamente entre nome PT e nome EN
-    // Ex.: index.html <-> en-index.html | consumer.html <-> en-consumer.html | corporate.html <-> en-corporate.html
     const ptFile = fileName.replace(/^en-/i, '') || 'index.html';
     const enFile = /^en-/i.test(fileName) ? fileName : 'en-' + ptFile;
 
@@ -91,11 +90,18 @@
             }
 
             #catering-menu .catering-toggle {
+                display: inline-flex;
+                align-items: center;
+                gap: 10px;
                 background: none;
                 border: 1px solid rgba(198, 168, 124, 0.5);
+                border-radius: 3px;
                 color: #c6a87c;
-                font-size: 1.4rem;
-                padding: 4px 10px;
+                font-family: 'Inter', sans-serif;
+                font-size: 0.82rem;
+                text-transform: uppercase;
+                letter-spacing: 1.5px;
+                padding: 8px 14px;
                 cursor: pointer;
                 line-height: 1;
                 transition: 0.3s;
@@ -104,6 +110,21 @@
             #catering-menu .catering-toggle:hover {
                 background-color: #c6a87c;
                 color: #121212;
+            }
+
+            #catering-menu .catering-hamburger {
+                display: flex;
+                flex-direction: column;
+                gap: 4px;
+                width: 18px;
+            }
+
+            #catering-menu .catering-hamburger span {
+                display: block;
+                height: 1.5px;
+                width: 100%;
+                background-color: currentColor;
+                transition: 0.25s;
             }
 
             #catering-menu .catering-backdrop {
@@ -166,6 +187,14 @@
                 #catering-menu .catering-logo {
                     font-size: 1rem;
                 }
+                #catering-menu .header-right {
+                    gap: 12px;
+                }
+                #catering-menu .catering-toggle {
+                    padding: 7px 10px;
+                    font-size: 0.75rem;
+                    gap: 8px;
+                }
             }
         `;
         document.head.appendChild(styleEl);
@@ -183,7 +212,14 @@
                     <a href="${ptFile}" style="${isEn ? 'opacity: 0.4; filter: grayscale(100%);' : 'opacity: 1;'}" title="Português">🇵🇹</a>
                     <a href="${enFile}" style="${!isEn ? 'opacity: 0.4; filter: grayscale(100%);' : 'opacity: 1;'}" title="English">🇬🇧</a>
                 </div>
-                <button type="button" class="catering-toggle" id="cateringMenuToggle" aria-label="${isEn ? 'Open menu' : 'Abrir menu'}">☰</button>
+                <button type="button" class="catering-toggle" id="cateringMenuToggle" aria-label="${isEn ? 'Open menu' : 'Abrir menu'}" aria-expanded="false" aria-controls="verticalNav">
+                    <span class="menu-label">Menu</span>
+                    <span class="catering-hamburger" aria-hidden="true">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </span>
+                </button>
             </div>
         </header>
 
@@ -202,6 +238,7 @@
         nav.classList.remove('open');
         backdrop.classList.remove('open');
         document.body.classList.remove('catering-menu-open');
+        toggleBtn.setAttribute('aria-expanded', 'false');
     }
 
     toggleBtn.addEventListener('click', function () {
@@ -209,6 +246,7 @@
         nav.classList.toggle('open', willOpen);
         backdrop.classList.toggle('open', willOpen);
         document.body.classList.toggle('catering-menu-open', willOpen);
+        toggleBtn.setAttribute('aria-expanded', String(willOpen));
     });
 
     backdrop.addEventListener('click', closeMenu);
