@@ -5,6 +5,35 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Quem Sou | Aestus Nómada</title>
     <style>
+
+        /* Configuração dos botões de fundo */
+        .profile-actions {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+            margin-top: 48px;
+        }
+        
+        .profile-actions .btn {
+            min-width: 220px;
+            padding: 15px 26px;
+            text-align: center;
+        }
+        
+        @media (max-width: 600px) {
+            .profile-actions {
+                flex-direction: column;
+                gap: 14px;
+            }
+        
+            .profile-actions .btn {
+                width: 100%;
+                box-sizing: border-box;
+            }
+        }
+
+        /* Restantes configurações */
         :root {
             --cor-fundo: #0e0e0e;
             --cor-texto: #e6e6e6;
@@ -150,11 +179,10 @@
             </p>
         </div>
 
-        <div class="autor-cta">
-            <a href="livros.html" class="btn-livros">Explorar os livros</a>
-            <a><p>   🔥   </p></a>
-            <a href="index.html" class="btn-livros">Explorar o fogo</a>
-        </div>
+            <div class="profile-actions">
+                <a href="livros.html" class="btn">Explorar os Livros</a>
+                <a href="index.html" class="btn">Explorar o Fogo</a>
+            </div>
     </main>
 
 </body>
