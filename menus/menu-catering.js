@@ -2,15 +2,33 @@
     const container = document.getElementById('catering-menu');
     if (!container) return;
 
-    const base = container.getAttribute('data-base') || '';
     const active = container.getAttribute('data-active') || '';
+    const base = container.getAttribute('data-base') || '';
 
-    const items = [
-        { id: 'inicio', pt: 'Início', en: 'Home', href: base + 'index.html' },
-        { id: 'eventos', pt: 'Eventos Privados', en: 'Private Events', href: base + 'eventos_privados.html' },
-        { id: 'corporate', pt: 'Corporate / B2B', en: 'Corporate / B2B', href: base + 'corporate.html' },
-        { id: 'fogo', pt: 'Por detrás do fogo 🔥', en: 'Behind the fire 🔥', href: base + 'editora/autor.html' },
-        { id: 'livros', pt: 'Literatura de Ficção', en: 'Fiction Literature', href: base + 'editora/livros.html' }
+    // Extrai o nome exato do ficheiro atual (sem ?query ou #hash)
+    const cleanPath = window.location.pathname.split('?')[0].split('#')[0];
+    const fileName = cleanPath.substring(cleanPath.lastIndexOf('/') + 1) || 'index.html';
+
+    // Deteta se a página atual é a versão em inglês
+    const isEn = /^en-/i.test(fileName) || document.documentElement.lang.toLowerCase().startsWith('en');
+
+    // Converte automaticamente entre nome PT e nome EN
+    // Ex.: index.html <-> en-index.html | consumer.html <-> en-consumer.html | corporate.html <-> en-corporate.html
+    const ptFile = fileName.replace(/^en-/i, '') || 'index.html';
+    const enFile = /^en-/i.test(fileName) ? fileName : 'en-' + ptFile;
+
+    const items = isEn ? [
+        { id: 'inicio', label: 'Home', href: base + 'en-index.html' },
+        { id: 'eventos', label: 'Private Events', href: base + 'en-consumer.html' },
+        { id: 'corporate', label: 'Corporate / B2B', href: base + 'en-corporate.html' },
+        { id: 'fogo', label: 'Behind the fire 🔥', href: base + 'autor.html' },
+        { id: 'livros', label: 'Fiction Literature', href: base + 'livros.html' }
+    ] : [
+        { id: 'inicio', label: 'Início', href: base + 'index.html' },
+        { id: 'eventos', label: 'Eventos Privados', href: base + 'consumer.html' },
+        { id: 'corporate', label: 'Corporate / B2B', href: base + 'corporate.html' },
+        { id: 'fogo', label: 'Por detrás do fogo 🔥', href: base + 'autor.html' },
+        { id: 'livros', label: 'Literatura de Ficção', href: base + 'livros.html' }
     ];
 
     const styleId = 'aestus-catering-menu-styles';
@@ -27,105 +45,75 @@
                 top: 0;
                 left: 0;
                 width: 100%;
-                height: 74px;
-                padding: 0 36px;
+                padding: 20px 40px;
                 display: flex;
                 justify-content: space-between;
                 align-items: center;
-                background: linear-gradient(to bottom, rgba(12, 12, 12, 0.85), rgba(12, 12, 12, 0));
+                background: linear-gradient(to bottom, rgba(0, 0, 0, 0.9), transparent);
                 z-index: 100;
                 box-sizing: border-box;
                 transition: background 0.3s ease;
             }
 
             #catering-menu .catering-header.scrolled {
-                background: rgba(15, 15, 15, 0.96);
-                border-bottom: 1px solid rgba(212, 175, 122, 0.15);
-                backdrop-filter: blur(6px);
+                background: rgba(14, 14, 14, 0.96);
+                border-bottom: 1px solid rgba(198, 168, 124, 0.15);
             }
 
             #catering-menu .catering-logo {
                 font-family: 'Inter', sans-serif;
-                font-size: 1.15rem;
-                font-weight: 600;
-                letter-spacing: 3px;
+                font-size: 1.3rem;
+                font-weight: bold;
+                color: #c6a87c;
+                letter-spacing: 2px;
                 text-transform: uppercase;
-                color: #F5F2EB;
                 text-decoration: none;
             }
 
-            #catering-menu .header-controls {
+            #catering-menu .header-right {
                 display: flex;
                 align-items: center;
-                gap: 16px;
+                gap: 20px;
             }
 
             #catering-menu .lang-switch {
-                display: flex;
+                font-size: 1.2rem;
+                display: inline-flex;
                 align-items: center;
                 gap: 8px;
             }
 
-            #catering-menu .lang-btn {
-                background: transparent;
-                border: 1px solid transparent;
-                border-radius: 3px;
-                padding: 4px 6px;
-                font-size: 1rem;
+            #catering-menu .lang-switch a {
+                text-decoration: none;
                 line-height: 1;
                 cursor: pointer;
-                opacity: 0.55;
-                transition: opacity 0.2s, border-color 0.2s;
-            }
-
-            #catering-menu .lang-btn:hover,
-            #catering-menu .lang-btn.active {
-                opacity: 1;
-                border-color: rgba(212, 175, 122, 0.45);
+                transition: opacity 0.2s, filter 0.2s;
             }
 
             #catering-menu .catering-toggle {
-                display: inline-flex;
-                align-items: center;
-                justify-content: center;
-                width: 38px;
-                height: 36px;
-                background: rgba(212, 175, 122, 0.85);
-                border: none;
-                border-radius: 3px;
-                color: #141414;
+                background: none;
+                border: 1px solid rgba(198, 168, 124, 0.5);
+                color: #c6a87c;
+                font-size: 1.4rem;
+                padding: 4px 10px;
                 cursor: pointer;
-                transition: background 0.25s ease;
+                line-height: 1;
+                transition: 0.3s;
             }
 
             #catering-menu .catering-toggle:hover {
-                background: #E2C08D;
+                background-color: #c6a87c;
+                color: #121212;
             }
 
-            #catering-menu .catering-hamburger {
-                display: flex;
-                flex-direction: column;
-                gap: 4px;
-                width: 16px;
-            }
-
-            #catering-menu .catering-hamburger span {
-                display: block;
-                height: 1.5px;
-                width: 100%;
-                background-color: #141414;
-            }
-
-            /* --- DRAWER LATERAL ESCURO --- */
             #catering-menu .catering-backdrop {
                 position: fixed;
                 inset: 0;
-                background: rgba(0, 0, 0, 0.65);
-                backdrop-filter: blur(2px);
+                background: rgba(0, 0, 0, 0.6);
                 opacity: 0;
                 visibility: hidden;
                 transition: opacity 0.3s ease, visibility 0.3s ease;
-                z-index: 190;
+                z-index: 98;
             }
 
             #catering-menu .catering-backdrop.open {
@@ -133,188 +121,104 @@
                 visibility: visible;
             }
 
-            #catering-menu .catering-drawer {
+            #catering-menu .vertical-nav {
                 position: fixed;
                 top: 0;
-                right: 0;
-                width: 280px;
-                max-width: 82vw;
+                right: -280px;
+                width: 260px;
                 height: 100vh;
-                background-color: #111111;
-                border-left: 1px solid rgba(212, 175, 122, 0.16);
-                box-shadow: -10px 0 30px rgba(0, 0, 0, 0.6);
-                transform: translateX(100%);
-                transition: transform 0.3s ease;
-                z-index: 200;
+                background-color: rgba(14, 14, 14, 0.98);
+                border-left: 1px solid #2a2a2a;
                 display: flex;
                 flex-direction: column;
-                padding: 24px 28px 32px;
+                padding: 90px 30px 30px;
+                gap: 20px;
                 box-sizing: border-box;
-                overflow-y: auto;
+                transition: right 0.3s ease;
+                z-index: 99;
             }
 
-            #catering-menu .catering-drawer.open {
-                transform: translateX(0);
+            #catering-menu .vertical-nav.open {
+                right: 0;
             }
 
-            #catering-menu .drawer-top {
-                display: flex;
-                justify-content: flex-end;
-                margin-bottom: 24px;
-            }
-
-            #catering-menu .drawer-close {
-                background: transparent;
-                border: none;
-                font-size: 1.7rem;
-                line-height: 1;
-                color: #A09A90;
-                cursor: pointer;
-                padding: 4px 8px;
-                transition: color 0.2s;
-            }
-
-            #catering-menu .drawer-close:hover {
-                color: #D4AF7A;
-            }
-
-            #catering-menu .catering-links {
-                display: flex;
-                flex-direction: column;
-            }
-
-            #catering-menu .catering-link {
+            #catering-menu .vertical-nav a {
+                color: #fff;
                 font-family: 'Inter', sans-serif;
-                font-size: 0.95rem;
-                color: #E8E4DC;
+                font-size: 1rem;
                 text-decoration: none;
-                padding: 16px 4px;
-                border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-                transition: color 0.2s, padding-left 0.2s;
+                letter-spacing: 1px;
+                padding-bottom: 12px;
+                border-bottom: 1px solid #222;
+                transition: 0.3s;
             }
 
-            #catering-menu .catering-link:hover,
-            #catering-menu .catering-link.active {
-                color: #D4AF7A;
-                padding-left: 8px;
+            #catering-menu .vertical-nav a:hover,
+            #catering-menu .vertical-nav a.active {
+                color: #c6a87c;
+                font-weight: 600;
             }
 
             @media (max-width: 768px) {
                 #catering-menu .catering-header {
-                    padding: 0 20px;
-                    height: 66px;
+                    padding: 15px;
                 }
                 #catering-menu .catering-logo {
                     font-size: 1rem;
-                    letter-spacing: 2px;
                 }
             }
         `;
         document.head.appendChild(styleEl);
     }
 
-    function getSavedLang() {
-        return localStorage.getItem('aestus_lang') || document.documentElement.lang || 'pt';
-    }
-
-    const currentLang = getSavedLang().startsWith('en') ? 'en' : 'pt';
-
     const linksHtml = items.map(item => `
-        <a href="${item.href}"
-           class="catering-link${active === item.id ? ' active' : ''}"
-           data-pt="${item.pt}"
-           data-en="${item.en}">
-           ${currentLang === 'en' ? item.en : item.pt}
-        </a>
+        <a href="${item.href}" class="${active === item.id ? 'active' : ''}">${item.label}</a>
     `).join('');
 
     container.innerHTML = `
         <header class="catering-header" id="cateringHeader">
-            <a href="${base}index.html" class="catering-logo">AESTUS NÓMADA</a>
-            <div class="header-controls">
-                <div class="lang-switch" aria-label="Idioma / Language">
-                    <button type="button" class="lang-btn${currentLang === 'pt' ? ' active' : ''}" data-set-lang="pt" title="Português">🇵🇹</button>
-                    <button type="button" class="lang-btn${currentLang === 'en' ? ' active' : ''}" data-set-lang="en" title="English">🇬🇧</button>
+            <a href="${base}${isEn ? 'en-index.html' : 'index.html'}" class="catering-logo">AESTUS NÓMADA</a>
+            <div class="header-right">
+                <div class="lang-switch">
+                    <a href="${ptFile}" style="${isEn ? 'opacity: 0.4; filter: grayscale(100%);' : 'opacity: 1;'}" title="Português">🇵🇹</a>
+                    <a href="${enFile}" style="${!isEn ? 'opacity: 0.4; filter: grayscale(100%);' : 'opacity: 1;'}" title="English">🇬🇧</a>
                 </div>
-                <button type="button" class="catering-toggle" id="cateringMenuToggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="cateringDrawer">
-                    <span class="catering-hamburger" aria-hidden="true">
-                        <span></span>
-                        <span></span>
-                        <span></span>
-                    </span>
-                </button>
+                <button type="button" class="catering-toggle" id="cateringMenuToggle" aria-label="${isEn ? 'Open menu' : 'Abrir menu'}">☰</button>
             </div>
         </header>
 
         <div class="catering-backdrop" id="cateringBackdrop"></div>
-        <nav class="catering-drawer" id="cateringDrawer" aria-label="Menu Catering">
-            <div class="drawer-top">
-                <button type="button" class="drawer-close" id="cateringMenuClose" aria-label="Fechar menu">&times;</button>
-            </div>
-            <div class="catering-links">
-                ${linksHtml}
-            </div>
+        <nav class="vertical-nav" id="verticalNav">
+            ${linksHtml}
         </nav>
     `;
 
     const headerEl = document.getElementById('cateringHeader');
     const toggleBtn = document.getElementById('cateringMenuToggle');
-    const closeBtn = document.getElementById('cateringMenuClose');
-    const drawer = document.getElementById('cateringDrawer');
+    const nav = document.getElementById('verticalNav');
     const backdrop = document.getElementById('cateringBackdrop');
 
-    function openMenu() {
-        drawer.classList.add('open');
-        backdrop.classList.add('open');
-        document.body.classList.add('catering-menu-open');
-        toggleBtn.setAttribute('aria-expanded', 'true');
-    }
-
     function closeMenu() {
-        drawer.classList.remove('open');
+        nav.classList.remove('open');
         backdrop.classList.remove('open');
         document.body.classList.remove('catering-menu-open');
-        toggleBtn.setAttribute('aria-expanded', 'false');
     }
 
-    toggleBtn.addEventListener('click', openMenu);
-    closeBtn.addEventListener('click', closeMenu);
+    toggleBtn.addEventListener('click', function () {
+        const willOpen = !nav.classList.contains('open');
+        nav.classList.toggle('open', willOpen);
+        backdrop.classList.toggle('open', willOpen);
+        document.body.classList.toggle('catering-menu-open', willOpen);
+    });
+
     backdrop.addEventListener('click', closeMenu);
     document.addEventListener('keydown', function (e) {
-        if (e.key === 'Escape' && drawer.classList.contains('open')) {
+        if (e.key === 'Escape' && nav.classList.contains('open')) {
             closeMenu();
         }
     });
 
     window.addEventListener('scroll', function () {
-        if (window.scrollY > 40) {
-            headerEl.classList.add('scrolled');
-        } else {
-            headerEl.classList.remove('scrolled');
-        }
-    });
-
-    // Sincronização de idioma PT/EN no menu e na página
-    function applyLanguage(lang) {
-        localStorage.setItem('aestus_lang', lang);
-        document.documentElement.lang = lang;
-
-        container.querySelectorAll('.lang-btn').forEach(btn => {
-            btn.classList.toggle('active', btn.getAttribute('data-set-lang') === lang);
-        });
-
-        document.querySelectorAll('[data-pt][data-en]').forEach(el => {
-            el.textContent = el.getAttribute('data-' + lang);
-        });
-
-        if (typeof window.setLanguage === 'function') {
-            window.setLanguage(lang);
-        }
-    }
-
-    container.querySelectorAll('.lang-btn').forEach(btn => {
-        btn.addEventListener('click', function () {
-            applyLanguage(this.getAttribute('data-set-lang'));
-        });
+        headerEl.classList.toggle('scrolled', window.scrollY > 40);
     });
 })();
