@@ -13,20 +13,20 @@
 
     // Configura aqui o Livro em Destaque e o link de Catering num único sítio:
     const livroDestaqueUrl = base + 'livros/OLdE/livro_OLdE_AGdS.html';
-    const cateringUrl = base + (isEn ? '../en-index.html' : '../index.html');
+    const cateringUrl = base + (isEn ? '/en-index.html' : '../index.html');
 
     const items = isEn ? [
-        { id: 'inicio', label: 'Home', sub: 'Aestus Nómada Editions', href: base + 'livros.html' },
-        { id: 'terra-firme', label: 'Terra Firme', sub: 'The books', href: base + 'terra_firme.html' },
-        { id: 'ao-largo', label: 'Ao Largo', sub: 'Stories and essays drifting from the shore', href: base + 'ao_largo.html' },
-        { id: 'mares', label: 'Marés', sub: 'Texts that ebb and flow', href: base + 'mares.html' },
-        { id: 'autor', label: 'Behind the words', sub: 'Sérgio Rito', href: base + 'en-autor.html' }
+        { id: 'inicio', label: 'Home', sub: 'Aestus Nómada Editions', href: base + '/livros.html' },
+        { id: 'terra-firme', label: 'Terra Firme', sub: 'The books', href: base + '/terra_firme.html' },
+        { id: 'ao-largo', label: 'Ao Largo', sub: 'Stories and essays drifting from the shore', href: base + '/ao_largo.html' },
+        { id: 'mares', label: 'Marés', sub: 'Texts that ebb and flow', href: base + '/mares.html' },
+        { id: 'autor', label: 'Behind the words', sub: 'Sérgio Rito', href: base + '/en-autor.html' }
     ] : [
-        { id: 'inicio', label: 'Início', sub: 'Aestus Nómada Edições', href: base + 'livros.html' },
-        { id: 'terra-firme', label: 'Terra Firme', sub: 'Os livros', href: base + 'terra_firme.html' },
-        { id: 'ao-largo', label: 'Ao Largo', sub: 'Histórias e ensaios que se afastam da costa', href: base + 'ao_largo.html' },
-        { id: 'mares', label: 'Marés', sub: 'Textos que vêm e vão', href: base + 'mares.html' },
-        { id: 'autor', label: 'Por detrás das palavras', sub: 'Sérgio Rito', href: base + 'autor.html' }
+        { id: 'inicio', label: 'Início', sub: 'Aestus Nómada Edições', href: base + '/livros.html' },
+        { id: 'terra-firme', label: 'Terra Firme', sub: 'Os livros', href: base + '/terra_firme.html' },
+        { id: 'ao-largo', label: 'Ao Largo', sub: 'Histórias e ensaios que se afastam da costa', href: base + '/ao_largo.html' },
+        { id: 'mares', label: 'Marés', sub: 'Textos que vêm e vão', href: base + '/mares.html' },
+        { id: 'autor', label: 'Por detrás das palavras', sub: 'Sérgio Rito', href: base + '/autor.html' }
     ];
 
     const linksHtml = items.map(item => `
