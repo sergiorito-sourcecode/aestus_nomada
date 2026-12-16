@@ -763,51 +763,8 @@
 <body>
 
     <!-- HEADER -->
-    <header>
-        <a href="livros.html" class="logo">AESTUS NÓMADA EDIÇÕES</a>
-        <button class="menu-toggle" id="menuToggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="sideNav">
-            <span class="menu-label">Menu</span>
-            <span class="hamburger" aria-hidden="true">
-                <span></span>
-                <span></span>
-                <span></span>
-            </span>
-        </button>
-    </header>
-
-    <!-- MENU VERTICAL (GAVETA LATERAL) -->
-    <div class="menu-backdrop" id="menuBackdrop"></div>
-    <nav class="side-nav" id="sideNav" aria-label="Navegação principal">
-        <div class="side-nav-header">
-            <span class="side-nav-title">Navegação</span>
-            <button class="menu-close" id="menuClose" aria-label="Fechar menu">&times;</button>
-        </div>
-
-        <div class="side-nav-links">
-            <a href="livros.html" class="side-nav-link active">
-                <span class="link-label">Início</span>
-                <span class="link-sub">Aestus Nómada Edições</span>
-            </a>
-            <a href="terra_firme.html" class="side-nav-link">
-                <span class="link-label">Terra Firme</span>
-                <span class="link-sub">Os livros</span>
-            </a>
-            <a href="ao_largo.html" class="side-nav-link">
-                <span class="link-label">Ao Largo</span>
-                <span class="link-sub">Histórias e ensaios que se afastam da costa</span>
-            </a>
-            <a href="mares.html" class="side-nav-link">
-                <span class="link-label">Marés</span>
-                <span class="link-sub">Textos que vêm e vão</span>
-            </a>
-        </div>
-
-        <div class="side-nav-secondary">
-            <div class="side-nav-divider" style="margin: 0;"></div>
-            <a href="../../index.html" class="side-nav-back">← Voltar a Catering (Aestus.pt)</a>
-            <a href="livros/OLdE/livro_OLdE_AGdS.html#comprar" class="btn btn-solid" style="padding: 12px 20px; font-size: 0.82rem;">Comprar Livro</a>
-        </div>
-    </nav>
+	<div id="editora-menu" data-active="inicio"></div>
+	<script src="/menus/menu-editora.js"></script>
 
     <!-- CARROSSEL DE COLEÇÕES -->
     <section class="carousel-section">
