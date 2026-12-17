@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sinto Falta do Tempo | Marés — Aestus Nómada Edições</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    <style>
+        /* --- CONFIGURAÇÕES GERAIS (PALETA ROSA VELHO PASTEL) --- */
+        :root {
+            --cor-fundo: #FCF9F9;
+            --cor-fundo-secundario: #F3EAEB;
+            --cor-texto: #4A3F41;
+            --cor-texto-claro: #736567;
+            --cor-destaque: #A36D75;
+            --cor-destaque-hover: #86535B;
+            --fonte-titulos: 'Playfair Display', serif;
+            --fonte-texto: 'Inter', sans-serif;
+        }
+
+        body {
+            font-family: var(--fonte-texto);
+            line-height: 1.6;
+            color: var(--cor-texto);
+            background-color: var(--cor-fundo);
+            margin: 0;
+            padding: 0;
+            padding-top: 90px;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: 0.3s;
+        }
+
+        /* --- ESTRUTURA DO ENSAIO --- */
+        article {
+            background: white;
+            padding: 40px 60px;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            max-width: 800px;
+            margin: 40px auto;
+        }
+
+        h1 {
+            font-family: var(--fonte-titulos);
+            font-size: 2.5em;
+            text-align: center;
+            margin-bottom: 30px;
+            font-weight: 400;
+            line-height: 1.2;
+        }
+
+        .featured-image {
+            width: 100%;
+            height: auto;
+            display: block;
+            margin: 0 auto 40px auto;
+            border-radius: 4px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        article p {
+            margin-bottom: 24px;
+            text-align: justify;
+            font-size: 1.1em;
+            text-indent: 1.5em;
+            color: var(--cor-texto-claro);
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-top: 40px;
+            font-family: var(--fonte-texto);
+            text-decoration: none;
+            color: var(--cor-destaque);
+            font-size: 0.9em;
+            transition: color 0.3s;
+        }
+
+        .back-link:hover {
+            color: var(--cor-destaque-hover);
+        }
+
+        /* --- RESPONSIVIDADE --- */
+        @media (max-width: 600px) {
+            body {
+                padding-top: 80px;
+            }
+            article {
+                padding: 30px 20px;
+                margin: 20px;
+            }
+            h1 {
+                font-size: 2em;
+            }
+            article p {
+                text-indent: 1em;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HEADER CENTRALIZADO -->
+    <div id="site-menu" data-active="mares" data-base="../../"></div>
+    <script src="/menus/menu-editora.js"></script>
+
+    <article>
+        <h1>Sinto Falta do Tempo</h1>
+
+        <img src="imagens/sinto_falta_do_tempo.jpg" alt="Criança a partir pinhões com um calhau no chão de cimento junto ao muro de uma vivenda e pinheiros" class="featured-image">
+
+        <p>Sinto falta do tempo. O tempo para contemplar as formigas no seu carreiro, como se movimentam e se contactam, e como mudam de direção em busca de um novo tesouro. Sinto falta do tempo para contemplar as nuvens e rir-me de as ver transformadas em gatos, canecas ou carros de corrida. Sinto falta do tempo de estar sem destino nem amanhã, porque o momento parecia eterno e os fins nunca chegavam, exceto nas férias, que começavam a acabar logo no primeiro dia. Sinto falta do tempo em que passava tardes a apanhar pinhas e a comer pinhões, um a um, partidos com um calhau no chão, e chegava ao jantar de dedos pretos e cheios de resina. Tenho saudades desse tempo, em que minutos pareciam horas e dias pareciam anos, e um ano era algo incalculável. Parecia não haver tempo, a não ser quando tinha de comer, contrariado, um peixe cozido sem sabor, com couves e batatas cozidas, moles e sem cor. O tempo era um conceito tão abstrato que não me cabia na mente, e irritava-me quando me diziam que já faltava pouco para o que quer que eu desejasse ter ou fazer. O tempo não era tempo. Era agora. Só agora.</p>
+
+        <p>Não sei quando passei a precisar de ter tempo e a correr atrás dele, mas sei que, por correr atrás dele, deixei de contemplar as formigas, as nuvens ou um céu estrelado. E quando o faço, é com tempo contado, porque o fim está sempre à vista.</p>
+
+        <p>Sonho.</p>
+
+        <p>Sonho com o dia em que volte a deitar-me na relva sem me lembrar do tempo. Que as formigas me passem por cima sem pressa nenhuma e eu as observe, uma a uma, a atravessar o gigante obstáculo, alheias ao meu entusiasmo, enquanto no céu desfilam gatos, canecas e carros de corrida. Sonho voltar ao jantar de dedos pretos e cheios de resina.</p>
+
+        <a href="../../mares.html" class="back-link">← Voltar a Marés</a>
+    </article>
+
+</body>
+</html>
