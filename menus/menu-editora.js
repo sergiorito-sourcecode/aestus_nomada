@@ -12,7 +12,7 @@
     const isEn = /^en-/i.test(fileName) || document.documentElement.lang.toLowerCase().startsWith('en');
 
     // Configura aqui o Livro em Destaque e o link de Catering num único sítio:
-    const livroDestaqueUrl = base + 'livros/OLdE/livro_OLdE_AGdS.html';
+    const livroDestaqueUrl = base + '/livros/OLdE/livro_OLdE_AGdS.html';
     const cateringUrl = base + (isEn ? '/en-index.html' : '../index.html');
 
     const items = isEn ? [
