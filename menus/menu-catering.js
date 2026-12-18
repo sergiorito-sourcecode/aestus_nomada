@@ -1,4 +1,15 @@
 (function () {
+   
+    // Cloudflare Web Analytics (gratuito e sem cookies)
+    if (!document.getElementById('cf-web-analytics')) {
+        const cfScript = document.createElement('script');
+        cfScript.id = 'cf-web-analytics';
+        cfScript.defer = true;
+        cfScript.src = 'https://static.cloudflareinsights.com/beacon.min.js';
+        cfScript.setAttribute('data-cf-beacon', '{"token": "fa0cfcc8c2c441de9987414e11298c22"}');
+        document.head.appendChild(cfScript);
+    }
+    
     const container = document.getElementById('catering-menu');
     if (!container) return;
 
