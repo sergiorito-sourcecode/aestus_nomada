@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Capítulo 1: O Corpo que Carrega | A Geometria do Silêncio — Aestus Nómada Edições</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    <style>
+        /* --- CONFIGURAÇÕES GERAIS (PALETA ROSA VELHO PASTEL) --- */
+        :root {
+            --cor-fundo: #FCF9F9;
+            --cor-fundo-secundario: #F3EAEB;
+            --cor-texto: #4A3F41;
+            --cor-texto-claro: #736567;
+            --cor-destaque: #A36D75;
+            --cor-destaque-hover: #86535B;
+            --fonte-titulos: 'Playfair Display', serif;
+            --fonte-texto: 'Inter', sans-serif;
+        }
+
+        body {
+            font-family: var(--fonte-texto);
+            line-height: 1.75;
+            color: var(--cor-texto);
+            background-color: var(--cor-fundo);
+            margin: 0;
+            padding: 0;
+            padding-top: 90px;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: 0.3s;
+        }
+
+        /* --- ESTRUTURA DO CAPÍTULO --- */
+        article {
+            background: white;
+            padding: 50px 65px;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            max-width: 820px;
+            margin: 40px auto;
+        }
+
+        .chapter-kicker {
+            font-family: var(--fonte-texto);
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            color: var(--cor-destaque);
+            text-align: center;
+            margin: 0 0 10px 0;
+        }
+
+        h1 {
+            font-family: var(--fonte-titulos);
+            font-size: 2.5em;
+            text-align: center;
+            margin: 0 0 30px 0;
+            font-weight: 400;
+            line-height: 1.2;
+            color: var(--cor-texto);
+        }
+
+        .featured-image {
+            width: 100%;
+            height: auto;
+            display: block;
+            margin: 0 auto 36px auto;
+            border-radius: 4px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.12);
+        }
+
+        .epigraph {
+            max-width: 600px;
+            margin: 0 auto 42px auto;
+            padding: 18px 24px;
+            border-left: 3px solid var(--cor-destaque);
+            background-color: var(--cor-fundo);
+            font-family: var(--fonte-titulos);
+            font-style: italic;
+            color: var(--cor-texto);
+            font-size: 1.05em;
+            line-height: 1.6;
+        }
+
+        .epigraph cite {
+            display: block;
+            margin-top: 8px;
+            font-family: var(--fonte-texto);
+            font-style: normal;
+            font-size: 0.85em;
+            color: var(--cor-texto-claro);
+            text-align: right;
+            letter-spacing: 0.5px;
+        }
+
+        article p {
+            margin-bottom: 22px;
+            text-align: justify;
+            font-size: 1.08em;
+            text-indent: 1.5em;
+            color: var(--cor-texto-claro);
+        }
+
+        article p.dialogue {
+            text-indent: 0;
+            padding-left: 1.5em;
+        }
+
+        .chapter-footer {
+            margin-top: 48px;
+            padding-top: 28px;
+            border-top: 1px solid rgba(163, 109, 117, 0.2);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .back-link {
+            display: inline-block;
+            font-family: var(--fonte-texto);
+            text-decoration: none;
+            color: var(--cor-destaque);
+            font-size: 0.92em;
+            transition: color 0.3s;
+        }
+
+        .back-link:hover {
+            color: var(--cor-destaque-hover);
+        }
+
+        .btn-solid {
+            display: inline-block;
+            padding: 12px 24px;
+            background-color: var(--cor-destaque);
+            color: #fff;
+            border: 1px solid var(--cor-destaque);
+            text-transform: uppercase;
+            font-size: 0.82rem;
+            letter-spacing: 1.8px;
+            transition: 0.3s;
+        }
+
+        .btn-solid:hover {
+            background-color: var(--cor-destaque-hover);
+            border-color: var(--cor-destaque-hover);
+            color: #fff;
+        }
+
+        /* --- RESPONSIVIDADE --- */
+        @media (max-width: 600px) {
+            body {
+                padding-top: 80px;
+            }
+            article {
+                padding: 30px 20px;
+                margin: 20px;
+            }
+            h1 {
+                font-size: 1.9em;
+            }
+            article p {
+                text-indent: 1em;
+                font-size: 1.02em;
+            }
+            article p.dialogue {
+                text-indent: 0;
+                padding-left: 1em;
+            }
+            .chapter-footer {
+                flex-direction: column;
+                align-items: stretch;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HEADER CENTRALIZADO -->
+    <div id="site-menu" data-active="terra-firme" data-base="../../"></div>
+    <script src="/menus/menu-editora.js"></script>
+
+    <article>
+        <p class="chapter-kicker">A Geometria do Silêncio · Amostra</p>
+        <h1>O Corpo que Carrega</h1>
+
+        <img src="/livros/Imagens_Livros/A Geometria do Silêncio - Capa e Contracapa.png" alt="Capa e contracapa do livro A Geometria do Silêncio" class="featured-image">
+
+        <blockquote class="epigraph">
+            “As pessoas farão de tudo, não importa o quão absurdo, para evitar enfrentar a sua própria alma.”
+            <cite>— Carl Jung</cite>
+        </blockquote>
+
+        <p>Era uma casa onde o pó não ousava aterrar, talvez por ter percebido cedo que a gravidade ali se submetia a um decreto irrevogável da Maria. As jarras de cristal alinhavam-se por estrita ordem de altura, num silêncio tão polido que mimetizava a frieza de uma revista de design elitista. Em contrapartida, os ressentimentos da família encontravam-se guardados no escuro, empilhados por antiguidade no fundo da arrecadação cerebral, à espera do dia em que a casa finalmente desabasse.</p>
+
+        <p>Naquela manhã de março, o sol de Lisboa invadiu a sala com uma claridade atrevida. Iluminou a mesa onde Tobias mastigava uma torrada com a minúcia de um agrimensor a avaliar um terreno baldio. Diz-se que, nas estirpes condenadas ao isolamento a dois, o raspar da faca no pão torrado é o único diálogo que sobrevive à catástrofe.</p>
+
+        <p>O olhar de Tobias estava cravado no ecrã do tablet. Eram quase oito da manhã: os mercados asiáticos fechavam, os futuros europeus começavam a palpitar e aquele era o momento cirúrgico para delinear a estratégia do dia. A sua postura simulava uma serenidade de lorde, mas, visto à lupa, o peito mal se movia. A respiração estava trancada na base da garganta, curta e superficial, suspensa pela tensão das cotações. O seu cérebro, sequestrado pelo risco financeiro e pela adrenalina da alta gestão, canalizava tanta energia para o ecrã que o resto do mundo deixara de existir. Desligara, por mero instinto de sobrevivência corporativa, a capacidade de ouvir ou de sentir quem estava ao seu lado.</p>
+
+        <p>Tobias usava o seu fato azul-marinho, a armadura do homem que providencia os meios mas mantém distância, o herói de uma classe média que acredita firmemente que o amor se deposita em planos poupança-reforma e na alvenaria do conforto material. Ele não olhava para a mulher. Estava demasiado ocupado a ser a coluna vertebral de uma estrutura que, embora formidável no papel, já rangia nos alicerces.</p>
+
+        <p>No lado oposto às janelas encontrava-se um aquário retangular, onde cada pedra e planta aquática se encontravam dispostas de forma simétrica, formando um conjunto de linhas retas calculadas ao milímetro. Neste aquário de água geometricamente contida, existiam sete peixes — seis Tetra Néon, cujas cores de um azul e vermelho elétricos pareciam acender-se dentro de água, e um Betta Halfmoon, de tons igualmente vibrantes, com as suas barbatanas longas e movimentos graciosos a lembrarem o tutu de Ana Botafogo a dançar <em>La Sylphide</em>. Estes sete habitantes forçados pareciam ter sido escolhidos cuidadosamente pela sincronia visual que criavam, combinando com a paleta de cores das pedras em círculos quase perfeitos. A luz da manhã, ao incidir no vidro, promovia um espectro de cores diagonais como se olhassem através de um prisma. O conjunto era simplesmente perfeito, geométrico e integrado na assepsia do espaço.</p>
+
+        <p>Maria observava-o. Atenta, silenciosa, e subitamente encurralada pela estranha perceção de não saber como tinha chegado àquela cadeira. As manhãs costumavam fluir ao ritmo métrico de um relógio suíço: nada falhava, tudo encaixava. Costumavam, exceto nas manhãs em que Sofia acordava esmagada pelas dores menstruais. Dores que ninguém na biologia oficial parecia compreender, mas que a Sofia fazia ecoar pelos corredores, lamentos mudos de quem aprendeu a ser desvalorizada mês após mês, ano após ano.</p>
+
+        <p>Contudo, naquela manhã, Maria deu por si estagnada. Olhava para Tobias e não o reconhecia. Era ele, sem dúvida; comportava-se exatamente como o fizera em cada alvorada nas últimas duas décadas. Mas algo nela se havia descalibrado. O seu olhar estava agora irremediavelmente filtrado pelo que descobrira três meses antes, na véspera de levar os fatos de inverno à lavandaria.</p>
+
+        <p>Ao esvaziar os bolsos do sobretudo de caxemira de Tobias — um ritual doméstico que executava com a sua habitual eficácia invisível —, os seus dedos tinham esbarrado num papel amachucado. Era um guardanapo de bar. Desdobrou-o e o mundo, a sua geometria perfeita, sofreu um solavanco mudo. Havia um número de telefone rabiscado à pressa e, ao lado, a marca de uns lábios em batom vermelho vivo. Um vermelho atrevido, urbano, que cheirava a fumo e a noites em que ela nunca participava.</p>
+
+        <p>Maria não gritou, e nem conseguia. O grito exigia pulmões cheios, e a asfixia em que vivia não lhe dava margem para tal. Não confrontou Tobias. O seu instinto de conservação, treinado para não fazer ondas, obrigou-a a dobrar o papel e a guardá-lo no fundo de uma gaveta, como quem esconde material radioativo. Desde esse dia, instalara-se nela um silêncio novo, analítico e cruel. Passou a observá-lo, procurando a mentira nos vincos das camisas dele, na forma como ele bebia o café, na superioridade moral com que ele ditava as regras da casa.</p>
+
+        <p>Não era apenas a dor da traição presumida; era a queda do mito. Aquele homem de fato azul-marinho, que se arvorava no pedestal da integridade e da retidão, transportava no bolso a vulgaridade de um engate de bar. E era essa hipocrisia, agora sentada à cabeceira da mesa a mastigar uma torrada com ares de lorde enquanto lia atentamente o seu jornal digital, que lhe causava uma surda e inexplicável náusea.</p>
+
+        <p>Tobias fez uma respiração profunda, sinal de que tinha fechado a sua estratégia para o dia e se preparava para dedicar alguns minutos às primeiras notícias da manhã.</p>
+
+        <p class="dialogue">— A Sofia ainda não se levantou — atirou Tobias, sem levantar os olhos do jornal digital. Tinha esta particularidade de transformar constatações em instruções indiretas, frases que aterravam no colo de Maria como acusações de falha na logística matinal.</p>
+
+        <p class="dialogue">— Ela não está bem, Tobias. Outra vez... — respondeu Maria, soltando um suspiro leve. O olhar dela desceu para a sua própria torrada intacta e para a caneca de café, agora uma poça escura e fria. Não tinha comido. O estômago recusava a ordem de engolir.</p>
+
+        <p>Tobias suspirou, um som seco, cirúrgico, desprovido de qualquer misericórdia, e cravou os olhos em Maria.</p>
+
+        <p class="dialogue">— Outra vez? Maria, já a levaste a três especialistas. Todos disseram o mesmo: é o ciclo, é a natureza. Tu dás-lhe demasiada corda. — Desviou novamente o olhar para as páginas pixeladas, engolindo um gole de café. — No meu tempo, as mulheres não paravam a vida por causa destas... inconveniências biológicas. — Revirou os olhos, o rosto endurecendo na direção da mulher. — Parece-me mais birra do que dor. Ela precisa de disciplina, não de mantas de aquecimento.</p>
+
+        <p>Maria, sem desviar os olhos da caneca fria, estendeu dois dedos e endireitou o garfo ao lado do prato intocado — um milímetro, não mais — antes de voltar a apertar as mãos no colo. Sentiu a garganta apertar num nó de arame farpado. Queria gritar que conhecia o suor frio na testa da filha, que sentia a vibração de terror nas mãos de Sofia quando ela tentava segurar um simples copo de água naqueles dias ditos "da natureza". Mas a voz de Tobias trazia atrelada a autoridade científica das batas brancas. "É psicológico", tinham decretado. "É falta de desporto", tinham prescrito. Maria, educada na escola centenária da contenção feminina, aceitava o veredito da medicina e do homem de fato à sua frente, embora o seu ventre de mãe latejasse com uma verdade que ainda não sabia soletrar.</p>
+
+        <p class="dialogue">— Vou ver como ela está antes de sair — murmurou, empurrando a cadeira para trás.</p>
+
+        <p class="dialogue">— O Pedro ainda não enviou o formulário para o Bootcamp de verão de Gestão — acrescentou Tobias, o nariz ainda enfiado nas notícias.</p>
+
+        <p>A frase caiu no chão da sala como um decreto real. Não era uma observação do espaço; era uma transferência hierárquica de responsabilidade. No ecossistema de Tobias, as coisas que saíam do seu lugar de origem passavam automaticamente para a jurisdição da gestão feminina, essa função mística que o mundo atribui às mulheres para que os homens possam manter as mãos livres de minudências e tarefas domésticas.</p>
+
+        <p class="dialogue">— Eu trato disso — respondeu Maria. A sua voz soou oca, como o eco de uma pedra atirada para o fundo de um poço.</p>
+
+        <p>Naquele instante, assaltou-a a memória de um conto que o avô lhe narrava sobre as mulheres da Beira Baixa, que equilibravam pesados cântaros de água à cabeça com tanta graça geométrica que pareciam rainhas a caminhar, sem nunca admitirem aos maridos que a água lhes estava a esmagar as vértebras e a secar a alma. Maria sentiu-se a mais perfeita rainha de um cântaro vazio.</p>
+
+        <p>Enquanto Maria se afastava num silêncio estratégico — submisso na forma, resignado no fundo, uma rendição tantas vezes ensaiada ao longo de vinte anos que já quase parecia escolha — Tobias parou momentaneamente a sua análise financeira aos mercados asiáticos. Baixou o tablet e observou a sombra de Maria a desaparecer ao longo do espaço, num sumiço sem aviso. Sentia que algo estava diferente. Depois pensou na Sofia. Aquelas queixas frequentes. As dores de que se queixava. Por um instante — breve, quase impercetível — perguntou-se se não teria sido demasiado duro. Maria certamente teria tudo sob controlo, e se de facto fosse algo importante, ela já teria feito algo. Voltou a levantar o tablet. Retomou a sua análise. Os mercados não param.</p>
+
+        <p>Quando Maria saiu da garagem para se deslocar à clínica, parou no instante antes de entrar na estrada. Ficou ali, imobilizada, como se a via de rodagem estivesse com trânsito intenso. Como um rio preso numa barragem a aguardar licença de se fazer ao mar. Sentiu um aperto no peito, como que a esmagar-lhe as costelas e quase sem conseguir respirar. Instintivamente, fez algumas respirações profundas como quem vai imergir num longo mergulho. Sentiu-se fora de si. Não se reconhecia. Por momentos, não reconhecia a sua vida, o seu trabalho, as suas escolhas. Nem reconhecia a roupa que vestia. Era-lhe tudo estranhamente familiar e, simultaneamente, alienígena. Esta vida não era a sua, pensou. Não podia ser. E no entanto, era a ela que se via refletida no espelho retrovisor. Subitamente acordou com uma buzina estridente vinda do veículo atrás que, como ela, queria furar aquela barragem invisível.</p>
+
+        <p>Acenou com a mão pedindo desculpa, e seguiu pelo percurso habitual até à clínica. Era a primeira a chegar, como de costume. Aqueles primeiros minutos de silêncio eram ouro para se organizar para o dia de sessões e consultas. Abriu a agenda e começou a fazer um esquema mental do dia e a preparar as pastas de cada paciente que ia ter naquele dia. Relia sempre o resumo terapêutico e planeava as ações a desenvolver. Quem olhasse para o seu plano diário, conseguiria facilmente desenhar um guião minucioso sobre cada fala, cada gesto, cada terapia para uma sessão de teatro com base na sua personagem. Estava tudo milimetricamente detalhado, e dificilmente alguma coisa no seu dia sairia fora do guião.</p>
+
+        <p>Mas este dia era diferente. Estagnava a cada passo, como se o destino lhe dissesse que todo aquele plano era, na verdade, a piada cósmica mais antiga do universo. Nenhum plano estaria à altura do que lhe estava reservado, por mais que se esforçasse. A vida requeria dela algo diferente, uma mudança radical. Mas a conformidade era forte, e o medo da desordem gritava ainda mais alto.</p>
+
+        <p>A respiração de Maria tornou-se curta. A sala da clínica, habitualmente o seu santuário de controlo, parecia agora uma caixa de sapatos a encolher. O relógio marcava oito e um quarto. Faltavam quarenta e cinco minutos para o primeiro paciente.</p>
+
+        <p>Impulsionada por uma claustrofobia súbita, fechou a agenda de pele. Precisava de ar. Precisava de um café que não soubesse à máquina de cápsulas da sala de espera.</p>
+
+        <p>Saiu para a rua, atravessando o passeio em direção à pastelaria da esquina. O céu de Lisboa, que acordara com uma claridade atrevida, tinha agora sido engolido por nuvens cor de chumbo. A pressão atmosférica caíra a pique.</p>
+
+        <p class="dialogue">— Já tão cedo, Dra. Maria? — exclamou o Sr. Alberto com um sorriso matinal e surpreso pela aparição temporã.</p>
+
+        <p>Maria respondeu com um sorriso de simpatia dizendo que estava a precisar de uma injeção de adrenalina. Pediu o seu expresso ao balcão e sentou-se numa mesa junto à vidraça, sem notar que aquele não era o seu lugar habitual. O Sr. Alberto não se desmanchou, e limitou-se a trazer a sua bica cuidadosamente aprumada, como Maria tanto apreciava, e afastou-se num silêncio respeitoso.</p>
+
+        <p>A primeira gota grossa de chuva estalou contra o vidro. Em poucos segundos, o mundo lá fora transformou-se num caos líquido.</p>
+
+        <p>Maria segurou a chávena quente com ambas as mãos, observando a rua. As pessoas corriam, desajeitadas, tapando as cabeças como podiam, ora sacos, mãos ou chapéus de chuva para os mais prevenidos, saltando poças de água, perdendo a postura, a maquilhagem, a dignidade engomada da manhã. A chuva obrigava-as a serem reais, a desmancharem a geometria para não se molharem.</p>
+
+        <p>Foi então que se lembrou de um documentário que vira com o Pedro há uns anos, sobre biologia marinha. O narrador do documentário revelava a ironia cruel dessa defesa: quando o peixe-balão está totalmente insuflado e seguro, perde a capacidade de nadar. Fica paralisado, à mercê das correntes, prisioneiro da própria armadura. Se a ameaça durar muito tempo, ele morre de exaustão, sufocado pela sua própria tática de sobrevivência.</p>
+
+        <p>Maria olhou para o seu reflexo na vidraça molhada da pastelaria. A blusa de seda perfeitamente engomada, o cabelo alinhado, o sorriso polido que oferecia a Tobias, o silêncio dócil com que guardara o guardanapo com batom na gaveta, a agenda de clínica milimétrica.</p>
+
+        <p><em>Eu sou o peixe-balão</em>, pensou, com uma clareza que lhe provocou uma ligeira náusea.</p>
+
+        <p>Tinha passado os últimos vinte anos a inflar-se de perfeição. Era a terapeuta impecável, a mãe organizadora, a esposa compreensiva que não fazia escândalos nem exigia explicações. Estava tão perfeitamente defendida de tudo que se tinha esquecido de como se nadava. Estava apenas a flutuar, à deriva numa vida que já não era sua, a morrer lentamente de asfixia dentro da própria proteção.</p>
+
+        <p>A bica arrefeceu na chávena. O ruído das conversas mundanas fundiu-se num zumbido distante. A ilusão de controlo era apenas isso: uma mentira bem decorada. O tempo pareceu suspender-se naquela epifania dolorosa, até que o telemóvel tocou, estridente, dentro da sua mala de pele.</p>
+
+        <p>Maria piscou os olhos, regressando à gravidade da sala. Puxou o aparelho, ainda entorpecida. Era o número da receção da clínica.</p>
+
+        <p class="dialogue">— Doutora Maria? — A voz da rececionista soava hesitante, quase a pedir desculpa. — Está tudo bem? O seu paciente das nove horas já está na sala de espera há dez minutos...</p>
+
+        <p>O estômago de Maria afundou-se num poço gelado. O relógio no ecrã do telemóvel marcava nove e onze.</p>
+
+        <p>Nove e onze. Ela nunca, em toda a sua vida profissional, se atrasara um único minuto. O seu relógio interno era um mecanismo suíço infalível. Como era possível ter deixado o tempo devorá-la daquela maneira?</p>
+
+        <p class="dialogue">— Peço imensa desculpa, Filipa. Tive um imprevisto, estou a entrar em três minutos — mentiu, a voz a tremer ligeiramente, enquanto atirava uma nota para cima da mesa com uma violência que não lhe era habitual gritando um “fique com o troco, Sr. Alberto”.</p>
+
+        <p>Saiu à pressa, enfrentando a chuva sem sequer abrir o guarda-chuva com o cuidado habitual. O trajeto de volta à clínica foi feito em passos rápidos e culpados. O coração batia-lhe na garganta, não pelo esforço físico, mas pelo pânico da impreparação.</p>
+
+        <p>Não tinha revisto as notas do paciente. Não tinha o guião da sessão mentalmente oleado. Iria ter de entrar na sala, sentar-se à frente de um ser humano em sofrimento e, pura e simplesmente, improvisar. Confiar apenas na experiência acumulada, sem a rede de segurança da sua geometria perfeita.</p>
+
+        <p>Para a maioria das pessoas, um atraso de dez minutos era um percalço banal da vida citadina. Mas, para Maria, enquanto empurrava a porta de vidro da clínica com o casaco salpicado de chuva e a respiração ofegante, aquele atraso era a prova aterradora de que a sua armadura tinha rachado de vez. O dia estava fora de controlo. E ela odiava, com todas as forças, não ter o controlo.</p>
+
+        <p class="dialogue">— Dos poucos momentos em que tenho o prazer de ter alguém a correr apressadamente na minha direção com vontade de me ver. — afirmou a cliente a rir com inocência. — Mas não se apresse tanto, temos tempo.</p>
+
+        <p>Maria demonstrou um alívio disfarçado, complementando com um sorriso grato pela receção da cliente, enquanto mentalmente revia o processo da cliente e definia os primeiros passos a tomar.</p>
+
+        <p>A sessão acabara por correr bem. Mas a Maria ficou com aquele sentimento de insegurança por falta da sua rede habitual. Nessa manhã, ao invés de fazer o típico intervalo de quinze minutos de pausa para café e desanuviar a cabeça, fincou os olhos no planeamento do resto do dia, e organizou minuciosamente cada marcação que tinha na agenda com perguntas a colocar e opções de exercícios a prescrever.</p>
+
+        <p>Não ia permitir que se repetisse a falha humilhante daquela manhã, a correr debaixo de chuva para a clínica, com o coração na boca e a agenda desfeita, apenas porque se deixara afundar nos próprios pensamentos. A rotina tinha de voltar a ser sagrada, impenetrável.</p>
+
+        <p>Os dias passavam a ritmo lento. Tudo parecia estagnado. A cabeça pesava-lhe, mas o foco mantinha-se. Os cuidados nas manhãs que se seguiram mantiveram-se inalterados, com a rotina sagrada do planeamento operacional em pleno funcionamento. Maria não teria de se voltar a preocupar com falhas derivadas de devaneios mentais e oscilações emocionais. O seu profissionalismo era parte integrante da sua identidade, e isso jamais voltaria a ser colocado em causa.</p>
+
+        <p>A geometria estava reposta.</p>
+
+        <div class="chapter-footer">
+            <a href="/livros/OLdE/livro_OLdE_AGdS.html" class="back-link">← Voltar à página do livro</a>
+            <a href="/livros/OLdE/livro_OLdE_AGdS.html" class="btn-solid">Ver livro completo</a>
+        </div>
+    </article>
+
+</body>
+</html>
