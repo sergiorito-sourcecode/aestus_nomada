@@ -11,6 +11,65 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
 
     <style>
+		/* --- Extratodo livro --- */
+		.book-image-container {
+			display: flex;
+			flex-direction: column;
+			align-items: center;
+			justify-content: flex-start;
+			gap: 28px;
+			padding: 20px;
+		}
+		
+		.sample-box {
+			width: 90%;
+			box-sizing: border-box;
+			border: 1px solid rgba(163, 109, 117, 0.35);
+			padding: 22px 24px;
+			border-radius: 6px;
+			background-color: #fff;
+			text-align: left;
+			box-shadow: 0 6px 18px rgba(74, 63, 65, 0.05);
+		}
+		
+		.sample-kicker {
+			display: block;
+			font-size: 0.72rem;
+			text-transform: uppercase;
+			letter-spacing: 2px;
+			color: var(--cor-destaque);
+			font-weight: 600;
+			margin-bottom: 6px;
+		}
+		
+		.sample-title {
+			font-family: var(--fonte-titulos);
+			font-size: 1.25rem;
+			color: var(--cor-texto);
+			margin: 0 0 10px 0;
+		}
+		
+		.sample-excerpt {
+			font-family: var(--fonte-titulos);
+			font-style: italic;
+			font-size: 0.95rem;
+			line-height: 1.6;
+			color: var(--cor-texto-claro);
+			margin: 0 0 18px 0;
+		}
+		
+		.sample-box .btn-outline {
+			display: block;
+			width: 100%;
+			box-sizing: border-box;
+			border-color: var(--cor-destaque);
+			color: var(--cor-destaque);
+		}
+		
+		.sample-box .btn-outline:hover {
+			background-color: var(--cor-destaque);
+			color: #fff;
+		}
         /* --- CONFIGURAÇÕES GERAIS (PALETA ROSA VELHO PASTEL) --- */
         :root {
             --cor-fundo: #FCF9F9; /* Creme / Rosa pastel ultra claro */
