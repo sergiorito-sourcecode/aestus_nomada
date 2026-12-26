@@ -870,7 +870,19 @@
                 <span class="read-more">Ler Ensaio</span>
             </a>
 
-        </div>
+            <!-- ENSAIO 15 -->
+            <a href="ensaios/atormentado.html" class="essay-card">
+                <img src="ensaios/imagens/atormentado.jpg" alt="Atormentado" class="essay-image">
+                <h3>Atormentado</h3>
+                <p>— Estou com dificuldade em manter o foco mais de um a dois minutos… além desse tempo é uma luta desleal
+— desleal?
+— sim… inside job!
+— ah… tens um infiltrado
+— sim
+— estás preocupado?…»</p>
+                <span class="read-more">Ler Ensaio</span>
+            </a>
+	        </div>
 
         <div class="back-wrapper">
             <a href="livros.html" class="back-link">← Voltar à página principal</a>
@@ -891,37 +903,7 @@
         </div>
     </footer>
 
-    <script>
-        (function () {
-            const toggleBtn = document.getElementById('menuToggle');
-            const closeBtn = document.getElementById('menuClose');
-            const sideNav = document.getElementById('sideNav');
-            const backdrop = document.getElementById('menuBackdrop');
 
-            function openMenu() {
-                sideNav.classList.add('open');
-                backdrop.classList.add('open');
-                document.body.classList.add('menu-open');
-                toggleBtn.setAttribute('aria-expanded', 'true');
-            }
-
-            function closeMenu() {
-                sideNav.classList.remove('open');
-                backdrop.classList.remove('open');
-                document.body.classList.remove('menu-open');
-                toggleBtn.setAttribute('aria-expanded', 'false');
-            }
-
-            toggleBtn.addEventListener('click', openMenu);
-            closeBtn.addEventListener('click', closeMenu);
-            backdrop.addEventListener('click', closeMenu);
-            document.addEventListener('keydown', function (e) {
-                if (e.key === 'Escape' && sideNav.classList.contains('open')) {
-                    closeMenu();
-                }
-            });
-        })();
-    </script>
 
 </body>
 </html>
